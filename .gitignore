@@ -1,0 +1,33 @@
+# rahasia
+.env
+.env.*
+*.pem
+*.key
+
+# data runtime (SQLite, gambar unggahan)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+/data/
+/uploads/
+
+# hasil build (Go + Rust)
+/out/
+/dist/
+/bin/
+/target/
+*.exe
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# materi mentah: flyer brand dan tangkapan layar situs lain (tidak untuk repo publik)
+/menu/
+/referensi/
+
+# artefak alat bantu
+/graphify-out/
