@@ -1,0 +1,177 @@
+{{define "a-head"}}<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Sop Ayam Yes!</title>
+<link rel="stylesheet" href="{{asset "tokens.css"}}">
+<link rel="stylesheet" href="{{asset "admin.css"}}">
+<script src="{{asset "admin.js"}}" defer></script>
+</head>
+<body{{if not .User}} class="bare"{{end}}>
+{{if .User}}
+<header class="abar"><div class="abar-in">
+  <a class="abrand" href="/admin"><span class="abrand-mark" aria-hidden="true">A</span>Admin <span class="abrand-sub">Sop Ayam Yes!</span></a>
+  <nav class="anav anav-top" aria-label="Admin">
+    <a href="/admin">Menu</a><a href="/admin/categories">Kategori</a><a href="/admin/settings">Pengaturan</a>
+  </nav>
+  <a class="alink" href="/" target="_blank" rel="noopener">Lihat situs</a>
+  <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn btn-quiet" type="submit">Keluar</button></form>
+</div></header>
+<nav class="anav anav-dock" aria-label="Navigasi utama">
+  <a href="/admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</a>
+  <a href="/admin/categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Kategori</a>
+  <a href="/admin/settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg>Pengaturan</a>
+</nav>
+{{end}}
+<main class="wrap">
+{{if .Msg}}<p class="flash ok" role="status">{{.Msg}}</p>{{end}}
+{{if .Err}}<p class="flash bad" role="alert">{{.Err}}</p>{{end}}
+{{end}}
+
+{{define "a-foot"}}</main></body></html>{{end}}
+
+{{define "a-login"}}{{template "a-head" .}}
+<section class="login">
+  <h1>Masuk admin</h1>
+  <p class="lead">Kelola menu, harga, dan ketersediaan Sop Ayam Yes!</p>
+  <form class="stack" method="post" action="/admin/login">
+    <label class="field"><span class="lbl">Nama pengguna</span><input name="username" autocomplete="username" required maxlength="40" autofocus></label>
+    <label class="field"><span class="lbl">Sandi</span><input name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+    <button class="btn btn-solid btn-lg" type="submit">Masuk</button>
+  </form>
+</section>
+{{template "a-foot"}}{{end}}
+
+{{define "a-error"}}{{template "a-head" .}}
+<p class="back"><a href="/admin">Kembali ke daftar menu</a></p>
+{{template "a-foot"}}{{end}}
+
+{{define "a-dash"}}{{template "a-head" .}}
+<h1>Menu dan harga</h1>
+<p class="lead">Ubah harga lalu tekan Simpan pada baris itu. Geser saklar untuk menandai Habis.</p>
+{{range .Cats}}
+<section class="group" aria-labelledby="g{{.ID}}">
+  <div class="group-head">
+    <h2 id="g{{.ID}}">{{.Name}}{{if not .Active}} <span class="tag">Disembunyikan</span>{{end}}</h2>
+    <a class="btn btn-line" href="/admin/items/new?cat={{.ID}}">Tambah menu</a>
+  </div>
+  {{range .Items}}
+  <form class="row{{if not .Active}} is-hidden{{end}}" id="i{{.ID}}" method="post" action="/admin/items/{{.ID}}/quick">
+    <input type="hidden" name="csrf" value="{{$.CSRF}}">
+    <a class="thumb" href="/admin/items/{{.ID}}" tabindex="-1" aria-hidden="true">{{if .Image}}<img src="/img/{{.Image}}-400.webp" alt="" width="64" height="64" loading="lazy">{{else}}<span>{{slice .Name 0 1}}</span>{{end}}</a>
+    <div class="row-name">
+      <a href="/admin/items/{{.ID}}">{{.Name}}</a>
+      {{if not .Active}}<span class="tag">Disembunyikan</span>{{end}}
+    </div>
+    <label class="row-price"><span class="lbl">Harga</span><span class="money"><span class="rp" aria-hidden="true">Rp</span><input name="price" value="{{.Price}}" inputmode="numeric" pattern="[0-9.]*" required></span></label>
+    <label class="switch"><input type="checkbox" name="available" value="1" {{if .Available}}checked{{end}}><span class="track" aria-hidden="true"></span><span class="lbl">Tersedia</span></label>
+    <div class="row-actions">
+      <button class="btn btn-solid" type="submit">Simpan</button>
+      <button class="btn btn-line" type="submit" formaction="/admin/items/{{.ID}}/move" name="dir" value="up" formnovalidate><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Naik</button>
+      <button class="btn btn-line" type="submit" formaction="/admin/items/{{.ID}}/move" name="dir" value="down" formnovalidate><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>Turun</button>
+    </div>
+  </form>
+  {{else}}<p class="empty">Belum ada menu di kategori ini. Tekan Tambah menu.</p>{{end}}
+</section>
+{{else}}<p class="empty">Belum ada kategori. <a href="/admin/categories">Tambah kategori</a>.</p>{{end}}
+{{template "a-foot"}}{{end}}
+
+{{define "a-item"}}{{template "a-head" .}}
+<p class="back"><a href="/admin">Kembali ke daftar menu</a></p>
+<h1>{{if .IsNew}}Tambah menu{{else}}Ubah menu{{end}}</h1>
+<form class="stack form-wide" method="post" enctype="multipart/form-data" action="{{if .IsNew}}/admin/items{{else}}/admin/items/{{.Item.ID}}{{end}}">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <fieldset>
+    <legend>Info</legend>
+    <label class="field"><span class="lbl">Kategori</span>
+      <select name="category_id" required>
+        <option value="">Pilih kategori</option>
+        {{range .Cats}}<option value="{{.ID}}" {{if eq .ID $.Item.CategoryID}}selected{{end}}>{{.Name}}</option>{{end}}
+      </select>
+    </label>
+    <label class="field"><span class="lbl">Nama</span><input name="name" value="{{.Item.Name}}" required maxlength="80"></label>
+    <label class="field"><span class="lbl">Nama Inggris (opsional)</span><input name="name_en" value="{{.Item.NameEN}}" maxlength="80"></label>
+    <label class="field"><span class="lbl">Deskripsi (opsional)</span><textarea name="description" rows="2" maxlength="300">{{.Item.Desc}}</textarea></label>
+    <label class="field"><span class="lbl">Deskripsi Inggris (opsional)</span><textarea name="description_en" rows="2" maxlength="300">{{.Item.DescEN}}</textarea></label>
+  </fieldset>
+  <fieldset>
+    <legend>Harga dan varian</legend>
+    <label class="field"><span class="lbl">Harga</span><span class="money"><span class="rp" aria-hidden="true">Rp</span><input name="price" value="{{.Item.Price}}" inputmode="numeric" pattern="[0-9.]*" required></span></label>
+    <label class="field"><span class="lbl">Varian (opsional)</span><textarea name="options" rows="3">{{.OptText}}</textarea><span class="hint">Satu varian per baris. Untuk dua bahasa tulis "Es | Iced".</span></label>
+  </fieldset>
+  <fieldset>
+    <legend>Foto</legend>
+    {{if .Item.Image}}
+    <div class="photo"><img src="/img/{{.Item.Image}}-400.webp" width="200" height="150" alt="Foto {{.Item.Name}}">
+      <label class="check"><input type="checkbox" name="remove_image" value="1"> Hapus foto</label></div>
+    {{end}}
+    <label class="field"><span class="lbl">{{if .Item.Image}}Ganti foto{{else}}Foto{{end}}</span><input type="file" name="image" accept="image/jpeg,image/png,image/webp"><span class="hint">JPG, PNG, atau WebP, maksimal 8 MB.</span></label>
+  </fieldset>
+  <fieldset>
+    <legend>Tampilan</legend>
+    <label class="switch"><input type="checkbox" name="available" value="1" {{if .Item.Available}}checked{{end}}><span class="track" aria-hidden="true"></span><span class="lbl">Tersedia<span class="hint">Jika mati, menu tampil "Habis".</span></span></label>
+    <label class="switch"><input type="checkbox" name="active" value="1" {{if .Item.Active}}checked{{end}}><span class="track" aria-hidden="true"></span><span class="lbl">Tampilkan di situs<span class="hint">Jika mati, menu disembunyikan dari pelanggan.</span></span></label>
+  </fieldset>
+  <div class="actions">
+    <button class="btn btn-solid btn-lg" type="submit">Simpan</button>
+    {{if not .IsNew}}<a class="btn btn-danger-line" href="/admin/items/{{.Item.ID}}/delete">Hapus menu</a>{{end}}
+  </div>
+</form>
+{{template "a-foot"}}{{end}}
+
+{{define "a-delete"}}{{template "a-head" .}}
+<section class="confirm">
+  <h1>Hapus menu?</h1>
+  <p>"{{.Item.Name}}" akan dihapus permanen. Untuk menyembunyikan sementara, matikan "Tampilkan di situs" atau tandai Habis.</p>
+  <form class="actions" method="post" action="/admin/items/{{.Item.ID}}/delete">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <button class="btn btn-danger" type="submit">Ya, hapus</button>
+    <a class="btn btn-line" href="/admin/items/{{.Item.ID}}">Batal</a>
+  </form>
+</section>
+{{template "a-foot"}}{{end}}
+
+{{define "a-cats"}}{{template "a-head" .}}
+<h1>Kategori</h1>
+<div class="cat-grid">
+{{range .Cats}}
+<form class="panel stack" method="post" action="/admin/categories/{{.ID}}">
+  <input type="hidden" name="csrf" value="{{$.CSRF}}">
+  <h2>{{.Name}}{{if not .Active}} <span class="tag">Disembunyikan</span>{{end}}</h2>
+  <label class="field"><span class="lbl">Nama</span><input name="name" value="{{.Name}}" required maxlength="60"></label>
+  <label class="field"><span class="lbl">Nama Inggris</span><input name="name_en" value="{{.NameEN}}" maxlength="60"></label>
+  <label class="field"><span class="lbl">Catatan (opsional)</span><input name="note" value="{{.Note}}" maxlength="200"></label>
+  <label class="field"><span class="lbl">Catatan Inggris</span><input name="note_en" value="{{.NoteEN}}" maxlength="200"></label>
+  <label class="field"><span class="lbl">Urutan</span><input name="sort" value="{{.Sort}}" inputmode="numeric" pattern="[0-9]*"></label>
+  <label class="switch"><input type="checkbox" name="active" value="1" {{if .Active}}checked{{end}}><span class="track" aria-hidden="true"></span><span class="lbl">Tampilkan di situs</span></label>
+  <div class="actions">
+    <button class="btn btn-solid" type="submit">Simpan</button>
+    {{if not .Items}}<button class="btn btn-danger-line" type="submit" formaction="/admin/categories/{{.ID}}/delete" formnovalidate>Hapus kategori kosong</button>{{end}}
+  </div>
+</form>
+{{end}}
+</div>
+<h2 class="sec">Tambah kategori</h2>
+<form class="panel stack form-narrow" method="post" action="/admin/categories">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <input type="hidden" name="active" value="1">
+  <label class="field"><span class="lbl">Nama</span><input name="name" required maxlength="60"></label>
+  <label class="field"><span class="lbl">Nama Inggris (opsional)</span><input name="name_en" maxlength="60"></label>
+  <button class="btn btn-solid" type="submit">Tambah</button>
+</form>
+{{template "a-foot"}}{{end}}
+
+{{define "a-settings"}}{{template "a-head" .}}
+<h1>Pengaturan toko</h1>
+<form class="panel stack form-narrow" method="post" action="/admin/settings">
+  <input type="hidden" name="csrf" value="{{.CSRF}}">
+  <label class="field"><span class="lbl">Alamat</span><input name="address" value="{{.Set.address}}" maxlength="200"></label>
+  <label class="field"><span class="lbl">Telepon</span><input name="phone" value="{{.Set.phone}}" inputmode="tel" maxlength="30"></label>
+  <label class="field"><span class="lbl">Tautan GoFood</span><input name="gofood_url" value="{{.Set.gofood_url}}" inputmode="url" maxlength="300"><span class="hint">Diawali https://</span></label>
+  <label class="field"><span class="lbl">Pengumuman promo</span><input name="banner" value="{{.Set.banner}}" maxlength="160"><span class="hint">Kosongkan bila tidak ada.</span></label>
+  <label class="field"><span class="lbl">Pengumuman promo, Inggris</span><input name="banner_en" value="{{.Set.banner_en}}" maxlength="160"></label>
+  <button class="btn btn-solid btn-lg" type="submit">Simpan</button>
+</form>
+{{template "a-foot"}}{{end}}

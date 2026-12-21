@@ -1,6 +1,6 @@
 # BUILD — Go + Rust untuk Raspberry Pi 2 (armv7), dibangun di PC dengan Docker
 
-Status: **perintah di bawah sudah diuji** (2026-12-21) pada program uji kecil, bukan pada kode SAY yang sebenarnya (belum ada). Setelah kode ada, perintah dipindah ke `Dockerfile.build` dan skrip `build.ps1`, lalu dokumen ini diperbarui.
+Status: **`build.ps1` di akar proyek sudah dijalankan** (2026-12-21) pada kode SAY yang sebenarnya dan menghasilkan `out\say` (Go) dan `out\say-img` (Rust), keduanya ARM 32-bit EABI5; biner itu juga sudah dijalankan di emulasi armv7. Gunakan `.\build.ps1`; perintah mentah di bawah dipertahankan sebagai penjelasan cara kerjanya.
 
 Target: Pi 2 Model B, `armv7l` 32-bit, Raspbian 13 (trixie, glibc 2.41). Pi **tidak** dipakai untuk build.
 

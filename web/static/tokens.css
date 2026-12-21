@@ -1,0 +1,102 @@
+/* Token desain SAY: satu-satunya tempat warna dan font. Terang dan gelap mengikuti perangkat (prefers-color-scheme);
+   atribut data-theme="light|dark" pada <html> menimpa pilihan perangkat (tombol tema). Nilai dari flyer: hijau daun, marun, kuning, putih gading. */
+:root {
+  color-scheme: light dark;
+
+  /* tema terang (bawaan) */
+  --bg: #fbf8f1;
+  --surface: #ffffff;
+  --surface-2: #f4f0e5;
+  --text: #221e18;
+  --muted: #5a5348;
+  --border: #e4decf;
+  --primary: #1f6b34;
+  --on-primary: #ffffff;
+  --accent: #f6b81a;
+  --on-accent: #221e18;
+  --price: #8f1d2c;
+  --danger: #b3261e;
+  --on-danger: #ffffff;
+  --tint-ok: #e3f0e0;
+  --tint-warn: #fdf1cc;
+  --tint-danger: #fbe3e0;
+  --focus: #0b57d0;
+  --chrome: #ffffff;
+  --hero-bg: #f5ead0;
+  --hero-fg: #221e18;
+  --ph-tint: #ece6d8;
+
+  --font-body: "Inter", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-head: "Inter", "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius-1: 12px;
+  --radius-2: 16px;
+  --radius-3: 20px;
+  --radius-pill: 999px;
+  --gap: 16px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --container: 1200px;
+  --tap: 44px;
+  --header-h: 60px;
+  --dock-h: 64px;
+  --dur-in: 320ms;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur: 240ms;
+
+  /* alias lama, dipertahankan agar halaman admin yang sudah ada tetap jalan */
+  --highlight: var(--accent);
+  --on-highlight: var(--on-accent);
+  --green-100: var(--tint-ok);
+  --yellow-100: var(--tint-warn);
+  --paper: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212;
+    --surface: #1c1c1e;
+    --surface-2: #2a2a2d;
+    --text: #f2f2f2;
+    --muted: #a8a8ad;
+    --border: #38383b;
+    --primary: #5cc47a;
+    --on-primary: #0c0c0c;
+    --price: #f6c445;
+    --danger: #ff8a80;
+    --on-danger: #2a0a07;
+    --tint-ok: #2a2a2d;
+    --tint-warn: #3a3216;
+    --tint-danger: #3f1b18;
+    --focus: #8ab4f8;
+    --chrome: #1c1c1e;
+    --hero-bg: #2a2a2d;
+    --hero-fg: #f2f2f2;
+    --on-accent: #1a1a1a;
+    --ph-tint: #2a2a2d;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --surface: #1c1c1e;
+  --surface-2: #2a2a2d;
+  --text: #f2f2f2;
+  --muted: #a8a8ad;
+  --border: #38383b;
+  --primary: #5cc47a;
+  --on-primary: #0c0c0c;
+  --price: #f6c445;
+  --danger: #ff8a80;
+  --on-danger: #2a0a07;
+  --tint-ok: #2a2a2d;
+  --tint-warn: #3a3216;
+  --tint-danger: #3f1b18;
+  --focus: #8ab4f8;
+  --chrome: #1c1c1e;
+  --hero-bg: #2a2a2d;
+  --hero-fg: #f2f2f2;
+  --on-accent: #1a1a1a;
+  --ph-tint: #2a2a2d;
+}

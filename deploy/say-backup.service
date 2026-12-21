@@ -1,0 +1,10 @@
+[Unit]
+Description=Cadangan harian data SAY
+
+[Service]
+Type=oneshot
+User=say
+Group=say
+ExecStart=/opt/say/backup.sh
+ProtectSystem=strict
+ReadWritePaths=/var/backups/say /var/lib/say

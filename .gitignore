@@ -16,7 +16,7 @@
 /out/
 /dist/
 /bin/
-/target/
+target/
 *.exe
 
 # editor / OS
@@ -31,3 +31,12 @@ Thumbs.db
 
 # artefak alat bantu
 /graphify-out/
+
+# artefak alat bantu lain
+__pycache__/
+*.pyc
+node_modules/
+.hallmark/
+/unslop/
+.claude/settings.local.json
+*.log

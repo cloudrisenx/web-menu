@@ -1,0 +1,35 @@
+[Unit]
+Description=SAY menu web (Sop Ayam Yes!)
+After=network.target
+# tanpa batas percobaan start: Pi harus selalu mencoba hidup kembali
+StartLimitIntervalSec=0
+
+[Service]
+User=say
+Group=say
+EnvironmentFile=/etc/say/say.env
+ExecStart=/opt/say/say
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+
+# batas sumber daya (Pi 2: RAM sempit). MemoryMax hanya berlaku bila cgroup memori aktif di kernel Pi
+# (cmdline.txt tanpa cgroup_disable=memory); selama nonaktif, GOMEMLIMIT di say.env yang menjaga memori.
+MemoryMax=220M
+TasksMax=128
+LimitNOFILE=4096
+Nice=5
+
+# pengerasan: hanya boleh menulis ke /var/lib/say
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ReadWritePaths=/var/lib/say
+
+[Install]
+WantedBy=multi-user.target

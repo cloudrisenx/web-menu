@@ -1,0 +1,7 @@
+[Unit]
+Description=Pemeriksa kesehatan SAY
+After=say.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/say/healthcheck.sh

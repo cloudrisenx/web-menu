@@ -65,6 +65,8 @@ Harga dalam rupiah penuh (integer). Urutan = urutan tampil.
 | Kopi Hitam | — | 5000 |
 | Kopi Susu | Es / Panas | 5000 |
 
+> Seed di kode menyembunyikan **Sop Kepala** (`is_active=0`) sampai pemilik mengonfirmasi; Nasi Putih memakai 4000.
+
 ### Hal yang harus dikonfirmasi pemilik (jangan ditebak)
 1. Harga Nasi Putih: 4000 atau 3000? (seed memakai 4000, flyer teks lebih baru dalam urutan file)
 2. Apakah Sop Kepala masih dijual?
@@ -75,9 +77,9 @@ Harga dalam rupiah penuh (integer). Urutan = urutan tampil.
 ## 4. Model data
 
 ```
-category(id, name, name_en?, sort, is_active)
+category(id, name, name_en?, note?, note_en?, sort, is_active)  -- note = catatan di bawah judul kategori
 item(id, category_id, name, name_en?, price_idr INT, description?, description_en?, image_path?, is_available BOOL, is_active BOOL, sort, updated_at)
-option(id, item_id, label, label_en?) -- mis. "Es"/"Iced", "Panas"/"Hot"; harga sama
+item_option(id, item_id, label, label_en?, sort) -- (bukan `option`) mis. "Es"/"Iced", "Panas"/"Hot"; harga sama
 setting(key, value)                    -- alamat, telepon, gofood_url, banner_promo, banner_promo_en, buka/tutup
 admin_user(id, username, password_hash)
 menu_version(id=1, version INT)        -- naik setiap ada perubahan admin; dipakai untuk cache
@@ -150,12 +152,14 @@ Pelanggan → Nginx (microcache + gzip/brotli + file statis)
 ```mermaid
 erDiagram
     category ||--o{ item : "berisi"
-    item ||--o{ option : "punya varian"
+    item ||--o{ item_option : "punya varian"
 
     category {
         int id PK
         string name
         string name_en
+        string note
+        string note_en
         int sort
         boolean is_active
     }
@@ -173,11 +177,12 @@ erDiagram
         int sort
         datetime updated_at
     }
-    option {
+    item_option {
         int id PK
         int item_id FK
         string label
         string label_en
+        int sort
     }
     setting {
         string key PK
