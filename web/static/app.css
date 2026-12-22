@@ -226,3 +226,17 @@ dialog[open]::backdrop { animation: fade 240ms var(--ease-out); }
 .langs a[aria-current], .langs a[aria-current]:hover { background: none; color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--primary); text-underline-offset: 8px; }
 .bar-end .icon-btn { border: 0; background: none; border-radius: var(--radius-pill); color: var(--text); }
 @media (hover: hover) { .bar-end .icon-btn:hover { background: var(--surface-2); } }
+
+/* gerak v2: penanda dock aktif, ganti ikon tema, hover/tekan kartu (transform + opacity saja) */
+.dock a { position: relative; }
+.dock a::before { content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--primary); opacity: 0; transform: scaleX(0.4); transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out); }
+.dock a[aria-current]::before { opacity: 1; transform: none; }
+#theme-btn .ic { animation: ic-in 200ms var(--ease-out); }
+@keyframes ic-in { from { opacity: 0; transform: rotate(-40deg) scale(0.7); } to { opacity: 1; transform: none; } }
+.js .card:active { transform: scale(0.98); transition-duration: var(--dur-fast); }
+@media (hover: hover) { .js .card.in:hover { transform: translateY(-3px); transition-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) {
+  .dock a::before { transition: none; }
+  #theme-btn .ic { animation: none; }
+  .js .card:active, .js .card.in:hover { transform: none; }
+}
