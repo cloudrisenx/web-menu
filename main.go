@@ -150,7 +150,13 @@ func (a *App) routes() http.Handler {
 	})
 	m.HandleFunc("GET /robots.txt", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		w.Write([]byte("User-agent: *\nDisallow: /admin\n"))
+		w.Write([]byte("User-agent: *\nDisallow: /admin\nSitemap: " + a.baseURL + "/sitemap.xml\n"))
+	})
+	m.HandleFunc("GET /sitemap.xml", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/xml; charset=utf-8")
+		w.Write([]byte(`<?xml version="1.0" encoding="UTF-8"?>` + "\n" + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">` +
+			`<url><loc>` + a.baseURL + `/</loc><xhtml:link rel="alternate" hreflang="id" href="` + a.baseURL + `/"/><xhtml:link rel="alternate" hreflang="en" href="` + a.baseURL + `/en/"/></url>` +
+			`<url><loc>` + a.baseURL + `/en/</loc><xhtml:link rel="alternate" hreflang="id" href="` + a.baseURL + `/"/><xhtml:link rel="alternate" hreflang="en" href="` + a.baseURL + `/en/"/></url></urlset>`))
 	})
 	static, _ := fs.Sub(webFS, "web/static")
 	fsrv := http.FileServerFS(static)
