@@ -6,6 +6,7 @@
   /* tema terang (bawaan) */
   --bg: #fbf8f1;
   --surface: #ffffff;
+  --halal-bg: #ffffff;
   --surface-2: #f4f0e5;
   --text: #221e18;
   --muted: #5a5348;
@@ -25,6 +26,10 @@
   --hero-bg: #f5ead0;
   --hero-fg: #221e18;
   --ph-tint: #ece6d8;
+  --on-photo: #ffffff;
+  --hero-scrim: linear-gradient(to top, rgba(24, 16, 8, 0.94) 0%, rgba(24, 16, 8, 0.9) 38%, rgba(24, 16, 8, 0.55) 62%, rgba(24, 16, 8, 0) 88%);
+  --hero-scrim-d: linear-gradient(to right, rgba(24, 16, 8, 0.88) 0%, rgba(24, 16, 8, 0.72) 38%, rgba(24, 16, 8, 0) 72%);
+  --scrim: rgba(24, 16, 8, 0.5);
 
   --font-body: "Inter", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-head: "Inter", "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;

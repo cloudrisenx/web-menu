@@ -40,3 +40,5 @@ node_modules/
 /unslop/
 .claude/settings.local.json
 *.log
+/say
+/out/

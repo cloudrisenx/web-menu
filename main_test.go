@@ -142,3 +142,61 @@ func TestPublicSEOAndText(t *testing.T) {
 		t.Error("/en/ tidak memakai teks EN")
 	}
 }
+
+func TestSeedImagesV2(t *testing.T) {
+	a := testApp(t)
+	var m map[string]string
+	raw, _ := seedFS.ReadFile("seed/images.json")
+	if err := json.Unmarshal(raw, &m); err != nil {
+		t.Fatal(err)
+	}
+	img := func(name string) (s string) {
+		a.st.db.QueryRow(`SELECT image_path FROM item WHERE name=?`, name).Scan(&s)
+		return
+	}
+	if img("Sop Dada") != m["Sop Dada"] {
+		t.Fatalf("DB bersih: %q", img("Sop Dada"))
+	}
+	exec := func(q string, args ...any) {
+		if _, err := a.st.db.Exec(q, args...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	exec(`UPDATE item SET image_path=? WHERE name='Sop Dada'`, oldSeedHash["Sop Dada"])
+	exec(`UPDATE item SET image_path='unggahan01' WHERE name='Sop Paha'`)
+	exec(`UPDATE item SET image_path='' WHERE name='Teh Manis'`)
+	exec(`DELETE FROM setting WHERE key='seed_images_v2'`)
+	v := a.st.Version()
+	if err := a.seedImages(); err != nil {
+		t.Fatal(err)
+	}
+	if img("Sop Dada") != m["Sop Dada"] || img("Teh Manis") != m["Teh Manis"] {
+		t.Error("foto lama/kosong harus diganti foto baru")
+	}
+	if img("Sop Paha") != "unggahan01" {
+		t.Error("unggahan admin tertimpa")
+	}
+	if a.st.Version() <= v {
+		t.Error("menu_version harus naik")
+	}
+	exec(`UPDATE item SET image_path='' WHERE name='Sop Dada'`)
+	if err := a.seedImages(); err != nil || img("Sop Dada") != "" {
+		t.Error("v2 harus idempoten")
+	}
+}
+
+func TestWaHrefAndContactDialog(t *testing.T) {
+	d := &PageData{Set: map[string]string{"phone": "0858 8265 9429"}}
+	if got := d.WaHref(); got != "https://wa.me/6285882659429" {
+		t.Errorf("WaHref = %q", got)
+	}
+	h := testApp(t).routes()
+	for _, path := range []string{"/", "/en/"} {
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
+		b := w.Body.String()
+		if !strings.Contains(b, `<dialog id="contact-dlg"`) || !strings.Contains(b, `href="https://wa.me/6285882659429"`) {
+			t.Errorf("%s: dialog kontak/WA hilang", path)
+		}
+	}
+}

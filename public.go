@@ -19,22 +19,22 @@ var tr = map[string]map[string]string{
 	"id": {
 		"title": "Menu Sop Ayam Yes! | Sop Ayam di Serpong Utara", "desc": "Daftar menu dan harga Sop Ayam Yes! di Jl. Jelupang Utama, Serpong Utara: sop ayam, sate, dan minuman.",
 		"skip": "Lewati ke menu", "halal": "Halal", "language": "Bahasa", "categories": "Kategori menu",
-		"hero_sub": "Menu lengkap dan harga terbaru di Jl. Jelupang Utama, Serpong Utara.", "see_menu": "Lihat menu", "call": "Telepon kami", "nav_bottom": "Navigasi bawah",
+		"hero_sub": "Sop Ayam Yes!: menu lengkap dan harga terbaru.", "gofood_short": "GoFood", "contact_choose": "Hubungi kami", "call_normal": "Telepon", "whatsapp": "WhatsApp", "copy_number": "Salin nomor", "copied": "Nomor disalin", "close": "Tutup", "see_menu": "Lihat menu", "call": "Telepon kami", "nav_bottom": "Navigasi bawah",
 		"sold_out": "Habis", "address": "Alamat", "phone": "Telepon", "price": "Harga", "empty": "Menu belum tersedia.",
 		"gofood": "Pesan lewat GoFood", "updated": "Harga dapat berubah sewaktu-waktu.",
 		"tagline": "Sop ayam hangat, dekat rumah", "nav_main": "Navigasi utama", "nav_home": "Beranda", "nav_menu": "Menu", "nav_contact": "Kontak",
 		"contact_title": "Kontak dan lokasi", "open_maps": "Buka di peta", "theme": "Ganti tema", "logo_alt": "Logo Sop Ayam Yes!",
-		"drinks_alt": "Pilihan minuman Sop Ayam Yes!", "no_photo": "Foto belum tersedia",
+		"drinks_alt": "Pilihan minuman Sop Ayam Yes!", "no_photo": "Foto belum tersedia", "photo_place": "Bagian dalam restoran Sop Ayam Yes!", "photo_location": "Lokasi Sop Ayam Yes! di Jl. Jelupang Utama",
 	},
 	"en": {
 		"title": "Sop Ayam Yes! Menu | Chicken Soup in Serpong Utara", "desc": "Menu and prices at Sop Ayam Yes!, Jl. Jelupang Utama, Serpong Utara: chicken soup, satay, and drinks.",
 		"skip": "Skip to menu", "halal": "Halal", "language": "Language", "categories": "Menu categories",
-		"hero_sub": "Full menu and current prices on Jl. Jelupang Utama, Serpong Utara.", "see_menu": "See menu", "call": "Call us", "nav_bottom": "Bottom navigation",
+		"hero_sub": "Sop Ayam Yes!: full menu and current prices.", "gofood_short": "GoFood", "contact_choose": "Contact us", "call_normal": "Call", "whatsapp": "WhatsApp", "copy_number": "Copy number", "copied": "Number copied", "close": "Close", "see_menu": "See menu", "call": "Call us", "nav_bottom": "Bottom navigation",
 		"sold_out": "Sold out", "address": "Address", "phone": "Phone", "price": "Price", "empty": "The menu is not available yet.",
 		"gofood": "Order on GoFood", "updated": "Prices may change without notice.",
 		"tagline": "Warm chicken soup, close to home", "nav_main": "Main navigation", "nav_home": "Home", "nav_menu": "Menu", "nav_contact": "Contact",
 		"contact_title": "Contact and location", "open_maps": "Open in maps", "theme": "Switch theme", "logo_alt": "Sop Ayam Yes! logo",
-		"drinks_alt": "Sop Ayam Yes! drinks", "no_photo": "Photo not available yet",
+		"drinks_alt": "Sop Ayam Yes! drinks", "no_photo": "Photo not available yet", "photo_place": "Inside the Sop Ayam Yes! restaurant", "photo_location": "Sop Ayam Yes! location on Jl. Jelupang Utama",
 	},
 }
 
@@ -60,6 +60,15 @@ func (d *PageData) Banner() string            { return d.pick(d.Set["banner"], d
 
 // telHref hanya berisi "tel:+" dan digit, jadi aman sebagai template.URL.
 func (d *PageData) TelHref() template.URL { return template.URL(telHref(d.Set["phone"])) }
+
+// WaHref: tautan wa.me dari nomor di pengaturan (digit saja, awalan 0 jadi 62).
+func (d *PageData) WaHref() string {
+	t := strings.TrimPrefix(telHref(d.Set["phone"]), "tel:+")
+	if t == "" {
+		return ""
+	}
+	return "https://wa.me/" + t
+}
 
 // JSONLD: data terstruktur Restaurant; hanya fakta dari pengaturan (DB/SOT).
 func (d *PageData) JSONLD() template.JS {
@@ -213,6 +222,8 @@ var iconPaths = map[string]string{
 	"moon":  `<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>`,
 	"bowl":  `<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 21h8"/><path d="M9 3.5c0 1.5 1 1.5 1 3M14 3.5c0 1.5 1 1.5 1 3"/>`,
 	"cup":   `<path d="M5 6h14l-1.5 15h-11z"/><path d="M6 11h12"/><path d="M14 6l2-4"/>`,
+	"chat":  `<path d="M4 5h16v11H9l-5 4z"/>`,
+	"copy":  `<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>`,
 	"dish":  `<circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3"/><path d="M12 3v3"/>`,
 }
 

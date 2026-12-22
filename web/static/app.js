@@ -11,6 +11,28 @@
   // Zoom cubit dilarang di HP (iOS mengabaikan user-scalable=no).
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 
+  // Popup kontak: tanpa JS, tautan tel: tetap jalan.
+  var dlg = document.getElementById("contact-dlg"), trig = null;
+  if (dlg && dlg.showModal) {
+    var cp = dlg.querySelector("[data-copy]"), st = dlg.querySelector("#cd-status"), lbl = cp.querySelector("span"), orig = lbl.textContent, tm;
+    document.querySelectorAll("a[data-contact]").forEach(function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); trig = a; dlg.showModal(); });
+    });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+    dlg.addEventListener("close", function () { clearTimeout(tm); lbl.textContent = orig; st.textContent = ""; if (trig) trig.focus(); });
+    cp.addEventListener("click", function () {
+      var t = cp.dataset.copy, ok = function () {
+        lbl.textContent = cp.dataset.done; st.textContent = cp.dataset.done;
+        clearTimeout(tm); tm = setTimeout(function () { lbl.textContent = orig; st.textContent = ""; }, 2000);
+      };
+      var fb = function () {
+        var x = document.createElement("textarea"); x.value = t; x.style.position = "fixed"; x.style.opacity = "0"; dlg.appendChild(x); x.select();
+        try { if (document.execCommand("copy")) ok(); } catch (e) {} x.remove(); cp.focus();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+    });
+  }
+
   // Kartu muncul saat masuk layar; tanpa IntersectionObserver semuanya langsung tampil.
   var cards = document.querySelectorAll(".card");
   if ("IntersectionObserver" in window) {
