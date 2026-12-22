@@ -81,6 +81,20 @@ func (d *PageData) JSONLD() template.JS {
 	if t := strings.TrimPrefix(telHref(d.Set["phone"]), "tel:"); t != "" {
 		m["telephone"] = t
 	}
+	var secs []map[string]any
+	for _, c := range d.Menu {
+		var its []map[string]any
+		for _, i := range c.Items {
+			its = append(its, map[string]any{"@type": "MenuItem", "name": d.pick(i.Name, i.NameEN),
+				"offers": map[string]any{"@type": "Offer", "price": i.Price, "priceCurrency": "IDR"}})
+		}
+		if len(its) > 0 {
+			secs = append(secs, map[string]any{"@type": "MenuSection", "name": d.pick(c.Name, c.NameEN), "hasMenuItem": its})
+		}
+	}
+	if len(secs) > 0 {
+		m["hasMenu"] = map[string]any{"@type": "Menu", "name": "Menu Sop Ayam Yes!", "hasMenuSection": secs}
+	}
 	b, _ := json.Marshal(m) // Marshal meloloskan <, >, & sebagai \u003c dst.
 	return template.JS(b)
 }

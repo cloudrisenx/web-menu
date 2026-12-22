@@ -12,7 +12,10 @@
 <link rel="alternate" hreflang="id" href="{{.BaseURL}}/">
 <link rel="alternate" hreflang="en" href="{{.BaseURL}}/en/">
 <link rel="alternate" hreflang="x-default" href="{{.BaseURL}}/">
-<link rel="icon" href="{{asset "logo-96.webp"}}" type="image/webp">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="{{asset "favicon-48.png"}}" type="image/png" sizes="48x48">
+<link rel="icon" href="{{asset "favicon-192.png"}}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{asset "apple-touch-icon.png"}}">
 <link rel="preload" as="image" media="(max-width: 767px)" href="{{asset "hero-m-640.webp"}}" imagesrcset="{{asset "hero-m-640.webp"}} 640w, {{asset "hero-m-960.webp"}} 960w" imagesizes="calc(100vw - 32px)" fetchpriority="high">
 <link rel="preload" as="image" media="(min-width: 768px)" href="{{asset "hero.webp"}}" imagesrcset="{{asset "hero-640.webp"}} 640w, {{asset "hero.webp"}} 1600w" imagesizes="(min-width: 1024px) 1200px, calc(100vw - 32px)" fetchpriority="high">
 <link rel="stylesheet" href="{{asset "tokens.css"}}">
