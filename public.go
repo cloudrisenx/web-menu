@@ -7,7 +7,6 @@ import (
 	"encoding/json"
 	"html/template"
 	"net/http"
-	"net/url"
 	"strconv"
 	"strings"
 	"sync"
@@ -86,7 +85,7 @@ func (d *PageData) JSONLD() template.JS {
 	return template.JS(b)
 }
 func (d *PageData) MapsURL() string {
-	return "https://www.google.com/maps/search/?api=1&query=" + url.QueryEscape(d.Set["address"])
+	return "https://maps.google.com/?cid=11111947812622081847" // tempat SOP AYAM YES di Google Maps
 }
 
 // CatIcon memilih ikon kategori dari slug Indonesia yang stabil.
@@ -224,7 +223,7 @@ var iconPaths = map[string]string{
 	"cup":   `<path d="M5 6h14l-1.5 15h-11z"/><path d="M6 11h12"/><path d="M14 6l2-4"/>`,
 	"chat":  `<path d="M4 5h16v11H9l-5 4z"/>`,
 	"copy":  `<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>`,
-	"dish":  `<circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3"/><path d="M12 3v3"/>`,
+	"dish":  `<path d="M3.5 20.5 7 17M17 7l3.5-3.5"/><circle cx="9.3" cy="14.7" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="14.7" cy="9.3" r="2.6"/>`,
 }
 
 // icon: SVG satu set (garis 1.8, currentColor), dekoratif; label ada di teks sekitarnya.
