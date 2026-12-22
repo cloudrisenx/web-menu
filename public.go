@@ -96,7 +96,7 @@ func (d *PageData) CatIcon(c Category) template.HTML {
 	case "minuman":
 		return icon("cup")
 	}
-	return icon("dish")
+	return iconNasiSate
 }
 
 func (d *PageData) Opts(i Item) string {
@@ -223,8 +223,10 @@ var iconPaths = map[string]string{
 	"cup":   `<path d="M5 6h14l-1.5 15h-11z"/><path d="M6 11h12"/><path d="M14 6l2-4"/>`,
 	"chat":  `<path d="M4 5h16v11H9l-5 4z"/>`,
 	"copy":  `<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>`,
-	"dish":  `<path d="M3.5 20.5 7 17M17 7l3.5-3.5"/><circle cx="9.3" cy="14.7" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="14.7" cy="9.3" r="2.6"/>`,
 }
+
+// iconNasiSate: nasi / sate, dua ikon dipisah garis miring, untuk kategori Pelengkap.
+const iconNasiSate = template.HTML(`<svg class="ic" viewBox="0 0 40 24" width="40" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 14h14a7 7 0 0 1-14 0z"/><path d="M3.4 14a4.6 4 0 0 1 9.2 0"/><path d="M18.2 21.5 21.8 2.5"/><path d="M24 22 39 7"/><g transform="translate(27.5 18.5) rotate(-45)"><rect x="-1.6" y="-3" width="3.2" height="6" rx="1" stroke-width="1.5"/></g><g transform="translate(31.5 14.5) rotate(-45)"><rect x="-1.6" y="-3" width="3.2" height="6" rx="1" stroke-width="1.5"/></g><g transform="translate(35.5 10.5) rotate(-45)"><rect x="-1.6" y="-3" width="3.2" height="6" rx="1" stroke-width="1.5"/></g></svg>`)
 
 // icon: SVG satu set (garis 1.8, currentColor), dekoratif; label ada di teks sekitarnya.
 func icon(name string) template.HTML {

@@ -216,3 +216,13 @@ dialog[open]::backdrop { animation: fade 240ms var(--ease-out); }
 .cd-opt { width: 100%; justify-content: flex-start; gap: 12px; background: var(--surface); color: var(--text); border-color: var(--border); font: 600 1rem/1.2 var(--font-body); cursor: pointer; }
 .cd-opt:hover { background: var(--surface-2); }
 @media (min-width: 640px) { dialog { width: 400px; margin: auto; border-radius: var(--radius-3); } .cd-box { padding-bottom: 16px; } }
+
+/* header v3: tanpa kotak, wordmark tegas, bahasa sebagai teks bergaris bawah */
+.top { background: var(--bg); }
+.brand { gap: 10px; font: 600 1.25rem/1 var(--font-head); letter-spacing: -0.01em; }
+.langs { padding: 0; border: 0; background: none; gap: 0; }
+.langs a, .langs a:hover { background: none; }
+.langs a { min-height: var(--tap); border-radius: var(--radius-pill); font-size: 1rem; }
+.langs a[aria-current], .langs a[aria-current]:hover { background: none; color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--primary); text-underline-offset: 8px; }
+.bar-end .icon-btn { border: 0; background: none; border-radius: var(--radius-pill); color: var(--text); }
+@media (hover: hover) { .bar-end .icon-btn:hover { background: var(--surface-2); } }
