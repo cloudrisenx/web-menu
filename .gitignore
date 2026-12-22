@@ -42,3 +42,6 @@ node_modules/
 *.log
 /say
 /out/
+
+# catatan pribadi setup
+/catatan-setup-google-cloudflare.md
