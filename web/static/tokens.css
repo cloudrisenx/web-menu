@@ -37,11 +37,14 @@
   --ph-warm: #fdf1cc;
   --ph-icon: #1f6b34;
   --card-shadow: 0 1px 2px rgba(34, 30, 24, 0.06), 0 8px 16px -12px rgba(34, 30, 24, 0.28);
+  /* kartu: terang memakai bayangan saja, gelap memakai garis saja */
+  --card-border: transparent;
   --scrim: rgba(24, 16, 8, 0.5);
 
   --font-body: "Inter", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-head: "Inter", "Segoe UI Variable Display", "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 
+  --radius-0: 4px;
   --radius-1: 12px;
   --radius-2: 16px;
   --radius-3: 20px;
@@ -92,6 +95,7 @@
     --ph-warm: #2b2619;
     --ph-icon: #5cc47a;
     --card-shadow: none;
+    --card-border: var(--border);
   }
 }
 
@@ -120,4 +124,5 @@
   --ph-warm: #2b2619;
   --ph-icon: #5cc47a;
   --card-shadow: none;
+  --card-border: var(--border);
 }

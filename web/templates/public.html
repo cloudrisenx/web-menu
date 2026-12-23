@@ -58,7 +58,6 @@
     </div>
     <div class="info">
       <a href="{{.MapsURL}}" rel="noopener">{{icon "pin"}}<span>{{.Set.address}}</span></a>
-      {{if .TelHref}}<a href="{{.TelHref}}" data-contact>{{icon "phone"}}<span>{{.Set.phone}}</span></a>{{end}}
     </div>
   </div>
 </section>
@@ -103,10 +102,6 @@
 
 <footer id="kontak" class="contact" aria-labelledby="h-kontak">
   <div class="container">
-    <ul class="places">
-      <li><figure><img src="{{asset "restoran.webp"}}" srcset="{{asset "restoran-400.webp"}} 400w, {{asset "restoran.webp"}} 800w" sizes="(min-width: 640px) 560px, calc(100vw - 32px)" width="800" height="600" loading="lazy" decoding="async" alt=""><figcaption>{{.T "photo_place"}}</figcaption></figure></li>
-      <li><figure><img src="{{asset "lokasi.webp"}}" srcset="{{asset "lokasi-400.webp"}} 400w, {{asset "lokasi.webp"}} 800w" sizes="(min-width: 640px) 560px, calc(100vw - 32px)" width="800" height="600" loading="lazy" decoding="async" alt=""><figcaption>{{.T "photo_location"}}</figcaption></figure></li>
-    </ul>
     <div class="contact-card">
       <h2 id="h-kontak" class="plate">{{.T "contact_title"}}</h2>
       <ul class="rows">
@@ -119,6 +114,10 @@
       </div>
       <span class="halal-plate"><img class="halal-badge" src="{{asset "halal.svg"}}" width="28" height="50" alt="{{.T "halal"}}" loading="lazy"></span>
     </div>
+    <ul class="places">
+      <li><figure><img src="{{asset "restoran.webp"}}" srcset="{{asset "restoran-400.webp"}} 400w, {{asset "restoran.webp"}} 800w" sizes="(min-width: 640px) 560px, calc(100vw - 32px)" width="800" height="600" loading="lazy" decoding="async" alt=""><figcaption>{{.T "photo_place"}}</figcaption></figure></li>
+      <li><figure><img src="{{asset "lokasi.webp"}}" srcset="{{asset "lokasi-400.webp"}} 400w, {{asset "lokasi.webp"}} 800w" sizes="(min-width: 640px) 560px, calc(100vw - 32px)" width="800" height="600" loading="lazy" decoding="async" alt=""><figcaption>{{.T "photo_location"}}</figcaption></figure></li>
+    </ul>
     <p class="sign"><img src="{{asset "logo-96.webp"}}" width="32" height="31" loading="lazy" decoding="async" alt=""><span>Sop Ayam Yes!</span></p>
     <p class="fine">{{.T "updated"}}</p>
   </div>
