@@ -27,7 +27,7 @@ Terakhir diperbarui: 2026-12-21. Sumber: flyer di [menu/](menu/) dan referensi g
 
 Harga dalam rupiah penuh (integer). Urutan = urutan tampil.
 
-**Menu Utama** (belum termasuk nasi putih)
+**Menu Utama** (belum termasuk nasi putih, kecuali Sop Campur)
 
 | Item | Harga |
 |---|---|
@@ -51,7 +51,7 @@ Harga dalam rupiah penuh (integer). Urutan = urutan tampil.
 | Sate Usus | 3000 |
 | Perkedel | 3000 |
 | Tempe / Tahu Bacem | 3000 |
-| Tempe / Tahu Goreng | 2000 |
+| Mendoan (seporsi) | 10000 | *(menggantikan Tempe / Tahu Goreng, 2026-12-24)*
 | Kerupuk | 2000 |
 | Nasi Putih *(konflik: flyer teks 4000, flyer foto 3000)* | 4000 |
 
@@ -100,7 +100,7 @@ menu_version(id=1, version INT)        -- naik setiap ada perubahan admin; dipak
 - Tombol ganti bahasa "ID | EN" di header dan footer; pilihan diingat (localStorage) hanya untuk mengarahkan kunjungan berikutnya dari `/`; tidak ada pengalihan otomatis dari bahasa browser.
 - Teks antarmuka (tombol, label, catatan, footer) di satu berkas kamus `id` dan `en`, kunci sama. Tidak ada string UI di dalam komponen.
 - Nama hidangan: bila `name_en` kosong, **pakai `name`** (Sop Dada tetap Sop Dada); `description_en` kosong → pakai `description`, atau sembunyikan bila keduanya kosong. Jangan menerjemahkan otomatis di sisi pelanggan.
-- Harga selalu `Rp20.000` di kedua bahasa. Catatan "Menu utama belum termasuk nasi putih" = "Main dishes do not include steamed rice".
+- Harga selalu `Rp20.000` di kedua bahasa. Catatan "Menu utama belum termasuk nasi putih, kecuali Sop Campur." = "Main dishes do not include steamed rice, except Sop Campur."
 - Admin menyediakan kolom EN opsional di tiap item; tidak wajib.
 
 ## 6. Arsitektur & beban
@@ -356,3 +356,4 @@ Untuk SAY: ambil kategori sticky + kartu foto/nama/harga; tanpa carousel otomati
 - 2026-12-21: tambah bahasa Inggris opsional (§5a).
 - 2026-12-21: tambah target Raspberry Pi, larangan zoom HP, dukungan desktop, referensi web.
 - 2026-12-23: tambah §11a (keputusan desain, SEO, Cloudflare, hasil uji beban).
+- 2026-12-24: Tempe / Tahu Goreng diganti Mendoan (seporsi) Rp10.000; catatan nasi putih: kecuali Sop Campur (keputusan pemilik).
