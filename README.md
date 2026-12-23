@@ -1,192 +1,223 @@
-# Sop Ayam Yes! — Web Menu
+<div align="center">
+  <img src="web/static/apple-touch-icon.png" alt="Logo Sop Ayam Yes!" width="96">
+  <h1>Sop Ayam Yes! — Web Menu</h1>
+  <p><strong>Etalase menu dan harga Sop Ayam Yes! (SAY), berjalan di sebuah Raspberry Pi 2.</strong></p>
+  <p>Pelanggan membuka menu di <code>sopayamyes.my.id</code> dari HP atau komputer; pemilik mengubah harga, foto, dan ketersediaan lewat <code>/admin</code>. Ini etalase, bukan toko online: tanpa keranjang, checkout, atau pembayaran.</p>
 
-Situs etalase menu untuk **Sop Ayam Yes! (SAY)**, Jl. Jelupang Utama No.41, Serpong Utara. Pelanggan melihat menu dan harga di `sopayamyes.my.id`; pemilik mengatur menu, harga, foto, dan ketersediaan lewat `/admin`. Ini etalase, **bukan toko online**: tanpa keranjang, checkout, atau pembayaran.
+  <p>
+    <img src="https://img.shields.io/badge/platform-Raspberry%20Pi%20(armv7)-c51a4a?style=flat-square" alt="Platform: Raspberry Pi (armv7)">
+    <img src="https://img.shields.io/badge/web-Go-00add8?style=flat-square&logo=go&logoColor=white" alt="Web: Go">
+    <img src="https://img.shields.io/badge/gambar-Rust-333?style=flat-square&logo=rust&logoColor=white" alt="Gambar: Rust">
+  </p>
 
-Dirancang untuk berjalan di perangkat kecil (Raspberry Pi 2 Model B, 4 core 32-bit, RAM ±900 MB) dan tetap sanggup melayani banyak pengunjung berkat cache berlapis dan satu proses yang memakai semua core.
+  <p>
+    <a href="#fitur">Fitur</a> ·
+    <a href="#tangkapan-layar">Tangkapan layar</a> ·
+    <a href="#go-dan-rust-siapa-mengerjakan-apa">Go dan Rust</a> ·
+    <a href="#instalasi">Instalasi</a> ·
+    <a href="#pemakaian">Pemakaian</a> ·
+    <a href="#build-dari-sumber">Build dari sumber</a> ·
+    <a href="SOT.md">SOT</a>
+  </p>
+</div>
+
+> [!IMPORTANT]
+> **Sebagian besar kode proyek ini ditulis oleh AI coding agent**, diarahkan, dijalankan, dan dicoba oleh pemilik proyek. Tidak semua bagian sudah ditinjau baris per baris. Baca kode yang Anda andalkan dan simpan cadangan data Anda sendiri.
+
+<p align="center">
+  <img src="docs/screenshots/desktop-home.webp" alt="Beranda di desktop: foto sop ayam, kalimat pembuka, tombol Lihat menu dan Telepon kami, lalu rel kategori dan Menu Utama" width="100%">
+</p>
+
+## Mengapa web ini
+
+Menu di flyer dan aplikasi pesan-antar tidak bisa diubah pemilik dalam hitungan detik. Web ini memberi satu alamat dengan menu dan harga terbaru, ringan dibuka di jaringan seluler, dan cukup dijalankan di Raspberry Pi kecil yang sudah ada.
+
+| | Web menu SAY | Flyer / foto menu |
+| --- | --- | --- |
+| Ubah harga | Dari HP lewat `/admin`, tampil dalam ±1 menit | Cetak atau desain ulang |
+| Tanda "Habis" | Sakelar per menu | Tidak ada |
+| Bahasa | Indonesia dan Inggris | Satu |
+| Dibuka dari | Tautan, QR, media sosial, mesin pencari | Gambar yang dibagikan |
+
+## Daftar isi
+
+- [Mengapa web ini](#mengapa-web-ini)
+- [Fitur](#fitur)
+- [Tangkapan layar](#tangkapan-layar)
+- [Go dan Rust: siapa mengerjakan apa](#go-dan-rust-siapa-mengerjakan-apa)
+- [Instalasi](#instalasi)
+- [Pemakaian](#pemakaian)
+- [Build dari sumber](#build-dari-sumber)
+- [Catatan](#catatan)
+- [Lisensi](#lisensi)
+- [Terima kasih](#terima-kasih)
 
 ## Fitur
 
-**Pelanggan**
-- Menu per kategori dengan tab yang menempel di atas dan mengikuti gulir; setiap kategori punya tautan langsung (`/#minuman`).
-- Dua bahasa: Indonesia di `/` (utama) dan Inggris di `/en/`, dengan tombol ID | EN.
-- Harga `Rp20.000`, varian (es/panas), tanda "Habis", dan catatan per kategori.
-- Mobile-first dan responsif sampai desktop (2 → 3 → 4 kolom). Zoom di HP dinonaktifkan sesuai keputusan pemilik; sebagai gantinya teks dan area sentuh dibuat besar.
-- Tanpa JavaScript berat: JS hanya untuk penanda tab dan pilihan bahasa; halaman tetap lengkap tanpa JS.
+**Untuk pelanggan**
+- **Menu per kategori:** tab yang menempel dan mengikuti gulir (dock bawah di HP, rel kiri di desktop); setiap kategori punya tautan langsung, misalnya `/#minuman`.
+- **Harga jelas:** format `Rp20.000` dengan angka sejajar, varian (es/panas), tanda "Habis", dan catatan kategori seperti "Menu utama belum termasuk nasi putih".
+- **Dua bahasa:** Indonesia di `/`, Inggris di `/en/`, dengan tombol ID | EN. Nama menu tanpa versi Inggris tetap memakai nama aslinya.
+- **Kontak:** alamat dengan tautan peta, telepon, dan tombol GoFood bila tautannya sudah diisi di admin.
+- **HP dan desktop:** 2 kolom di HP, 3 di tablet, 4 di desktop lebar. Zoom di HP dimatikan atas keputusan pemilik; sebagai gantinya teks dan area sentuh dibuat besar.
+- **Ringan:** halaman tetap lengkap tanpa JavaScript; JS kecil hanya untuk penanda tab, pilihan bahasa, dan dialog kontak.
 
-**Admin (`/admin`)**
-- Ubah harga dan ketersediaan langsung dari daftar; urutkan menu; tambah, ubah, hapus menu dan kategori.
-- Unggah foto (JPG, PNG, WebP): otomatis dipotong 4:3 dan dikonversi ke WebP dalam dua ukuran.
-- Pengaturan alamat, telepon, tautan GoFood, dan pengumuman promo (ID dan EN).
-- Nama dan deskripsi Inggris bersifat opsional; bila kosong, nama aslinya dipakai.
+**Untuk admin (`/admin`)**
+- **Harga dan ketersediaan:** diubah langsung dari daftar menu, tanpa membuka halaman lain.
+- **Kelola menu:** tambah, ubah, hapus, dan urutkan menu (tombol naik/turun) serta kategori.
+- **Foto:** unggah JPG, PNG, atau WebP; otomatis diputar sesuai EXIF, dipotong 4:3, dan dijadikan WebP dua ukuran.
+- **Pengaturan:** alamat, telepon, tautan GoFood, dan pengumuman promo (ID dan EN).
 
-## Arsitektur
+**Untuk pemilik server**
+- **Cache berlapis:** halaman dirender sekali per versi menu, dilayani dengan `ETag`, lalu di-cache nginx dan Cloudflare.
+- **Pulih sendiri:** systemd menyalakan ulang app, pemeriksa kesehatan tiap menit, cadangan harian, dan rilis yang kembali ke versi lama bila gagal.
+- **Aman secara bawaan:** sandi bcrypt, cookie sesi bertanda tangan, CSRF, pembatasan login, CSP ketat, `/admin` tanpa cache dan `noindex`.
+
+## Tangkapan layar
+
+Foto menu dan harga diambil dari basis data pengembangan; harga yang berlaku ada di situsnya.
+
+<p align="center">
+  <img src="docs/screenshots/desktop-menu.webp" alt="Menu Utama di desktop: rel kategori di kiri dan kartu menu empat kolom dengan foto, nama, dan harga" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/phone-home.webp" alt="Beranda di HP" width="32%">
+  <img src="docs/screenshots/phone-menu.webp" alt="Menu Utama di HP: kartu dua kolom dan dock kategori di bawah" width="32%">
+  <img src="docs/screenshots/phone-contact.webp" alt="Kontak dan lokasi di HP: alamat, tautan peta, telepon, dan foto tempat" width="32%">
+</p>
+
+## Go dan Rust: siapa mengerjakan apa
+
+Proyek ini menghasilkan **dua program**. Keduanya dibangun di PC dengan Docker dan dikirim ke Pi sebagai biner ARM 32-bit; Pi tidak pernah mengompilasi apa pun.
+
+| Bagian | Bahasa / alat | Tugas | Kode |
+| --- | --- | --- | --- |
+| **`say`** | Go | Server HTTP satu proses: halaman publik `/` dan `/en/`, admin `/admin` (login, ubah menu, harga, foto, pengaturan), `sitemap.xml`, `robots.txt`, `/healthz`. Menyimpan data di SQLite lewat `modernc.org/sqlite` (Go murni, tanpa CGO). Template HTML, CSS, JS, dan ikon disematkan ke dalam biner (`go:embed`). Merender halaman sekali per `menu_version` dan menjawab `304` bila `ETag` cocok. Memakai semua core lewat goroutine (dibatasi `GOMAXPROCS=3` di Pi). | [main.go](main.go), [public.go](public.go), [admin.go](admin.go), [db.go](db.go), [web/](web/) |
+| **`say-img`** | Rust | Alat baris perintah untuk **satu foto per panggilan**: `say-img <input> <outdir> <nama>`. Membaca JPG/PNG/WebP (dibatasi 10.000 px dan 256 MB alokasi), memutar sesuai EXIF, memotong tengah 4:3, lalu menulis `<nama>-400.webp` dan `<nama>-800.webp` (WebP lossy lewat libwebp). Berkas ditulis sementara lalu di-rename, jadi tidak pernah setengah jadi. | [tools/say-img/src/main.rs](tools/say-img/src/main.rs) |
+| Go → Rust | `os/exec` | Saat admin mengunggah foto, `say` menyimpan unggahan sementara, lalu menjalankan `say-img` sebagai proses terpisah, satu per satu agar RAM Pi aman. Nama berkas dibuat server dari hash isi, dan foto disajikan dengan `Cache-Control: immutable`. Tanpa FFI atau cgo. | `processImage` di [admin.go](admin.go) |
+| **nginx** | konfigurasi | Satu vhost di nginx yang sudah ada: meneruskan ke `say` di `127.0.0.1:8100`, cache halaman publik, gzip, tetap melayani salinan cache bila app sedang mati, `/admin` tanpa cache. | [deploy/nginx-say.conf](deploy/nginx-say.conf) |
+| **systemd** | unit dan timer | Menjalankan `say` sebagai pengguna terpisah dengan `Restart=always`, pemeriksa `/healthz` tiap menit, cadangan SQLite dan foto tiap hari. | [deploy/](deploy/) |
+| **Cloudflare Tunnel** | `cloudflared` | Membawa `sopayamyes.my.id` ke nginx di Pi tanpa membuka port router; TLS dan cache tepi di Cloudflare. IP asli pengunjung dibaca dari `CF-Connecting-IP`. | dashboard Cloudflare |
 
 ```mermaid
 flowchart LR
-    U["Pelanggan atau admin"] --> CF["Cloudflare: TLS dan cache edge"]
-    CF --> T["Cloudflare Tunnel (cloudflared)"]
-    T --> N["Nginx port 80, vhost sopayamyes.my.id"]
-    N -->|"halaman publik: cache"| C[("say_cache")]
-    N -->|"cache miss"| A["say (Go), 127.0.0.1:8100"]
-    N -->|"/admin: tanpa cache"| A
-    A --> D[("SQLite mode WAL")]
-    A -->|"unggah foto"| R["say-img (Rust)"]
+    U["Pelanggan atau admin"] --> CF["Cloudflare: TLS dan cache tepi"]
+    CF --> T["Cloudflare Tunnel"]
+    T --> N["nginx :80, vhost sopayamyes.my.id"]
+    N -->|"halaman publik"| C[("cache nginx")]
+    N -->|"cache kosong, /admin"| A["say (Go) 127.0.0.1:8100"]
+    A --> D[("SQLite, mode WAL")]
+    A -->|"unggah foto, os/exec"| R["say-img (Rust)"]
+    R -->|"-400.webp, -800.webp"| F[("folder foto")]
 ```
 
-| Komponen | Peran |
-|---|---|
-| **say** (Go) | Server HTTP, halaman publik dan admin, SQLite (`modernc.org/sqlite`, tanpa CGO), sesi dan CSRF. Satu proses memakai semua core lewat goroutine. |
-| **say-img** (Rust) | Alat baris perintah untuk foto: putar sesuai EXIF, potong 4:3, tulis `*-400.webp` dan `*-800.webp` (lossy, libwebp). Dipanggil satu per satu. |
-| **Nginx** | Cache halaman publik 30 detik, `stale` bila app mati, admin tanpa cache. |
+Baca ramai, tulis jarang: hampir semua kunjungan dijawab cache Cloudflare atau nginx, `say` hanya bekerja saat cache kosong atau saat admin menyimpan perubahan (yang menaikkan `menu_version`).
 
-Strategi beban: pembacaan menu jauh lebih sering daripada penulisan, jadi halaman publik dirender sekali per versi menu (`menu_version`) dan dilayani dari memori dengan `ETag` (balasan 304), lalu di-cache lagi oleh Nginx. Penulisan hanya dari admin.
+## Instalasi
 
-## Struktur proyek
+Butuh Raspberry Pi dengan Raspberry Pi OS 32-bit (dicoba di Pi 2 Model B, Raspbian 13) yang sudah memasang `nginx`, `curl`, dan `sqlite3`, serta PC dengan Docker. Ganti `PI-ADDRESS` dengan alamat Pi Anda.
 
-```
-main.go, public.go, admin.go, db.go   aplikasi Go
-main_test.go                          tes
-web/templates, web/static             HTML dan CSS/JS (disematkan ke biner)
-tools/say-img/                        alat gambar Rust
-deploy/                               berkas pemasangan di Raspberry Pi
-build.ps1                             build silang armv7 lewat Docker
-docs/BUILD.md                         catatan build
-SOT.md                                sumber kebenaran: data, aturan, keputusan
-CLAUDE.md                             aturan untuk agent dan pengembang
-```
+1. [Build](#build-dari-sumber) kedua biner di PC. Hasilnya `out/say` dan `out/say-img`.
+2. Salin berkas pemasangan dan biner ke Pi:
 
-`SOT.md` adalah acuan fakta proyek (menu, harga, brand, arsitektur). Bila ada perbedaan dengan dokumen lain, SOT yang berlaku.
+   ```sh
+   ssh pi@PI-ADDRESS "rm -rf /tmp/say-deploy"
+   scp -r deploy pi@PI-ADDRESS:/tmp/say-deploy
+   scp out/say out/say-img pi@PI-ADDRESS:/tmp/say-deploy/
+   ```
 
-## Menjalankan secara lokal
+3. Pasang (meminta sandi sudo):
 
-Butuh Go 1.26+ (atau Docker). Tanpa `say-img`, aplikasi tetap berjalan; hanya unggah foto yang gagal.
+   ```sh
+   ssh -t pi@PI-ADDRESS "sudo sh /tmp/say-deploy/install.sh"
+   ```
 
-```bash
+   Skrip membuat pengguna sistem `say`, memasang biner ke `/opt/say`, data ke `/var/lib/say`, konfigurasi ke `/etc/say/say.env`, menyalakan service dan timer, lalu menambah satu vhost nginx. Bila `nginx -t` gagal, vhost dilepas dan nginx tidak di-reload, jadi situs lain di Pi tidak terganggu.
+4. Atur sandi admin (diketik tersembunyi, tidak masuk riwayat shell):
+
+   ```sh
+   ssh -t pi@PI-ADDRESS "sudo sh /opt/say/set-password.sh"
+   ```
+
+5. Di Cloudflare Zero Trust, pada tunnel Anda, tambahkan public hostname untuk domain Anda dengan layanan `http://localhost:80`.
+6. Uji dari jaringan lokal: `curl -H 'Host: sopayamyes.my.id' http://PI-ADDRESS/ | head`.
+
+### Menjalankan di PC (pengembangan)
+
+Butuh Go 1.26+ atau Docker. Tanpa `say-img`, app tetap jalan; hanya unggah foto yang gagal. Basis data dan menu awal dibuat otomatis saat pertama kali jalan.
+
+```sh
 SAY_INSECURE_COOKIES=1 SAY_ADMIN_PASSWORD='sandi-lokal-12345' go run .
-# publik  http://127.0.0.1:8100/      admin  http://127.0.0.1:8100/admin  (user: admin)
+# publik http://127.0.0.1:8100/   admin http://127.0.0.1:8100/admin
 ```
-
-Tanpa Go terpasang (Docker):
-
-```bash
-docker run --rm -p 8100:8100 -v "$PWD:/src" -w /src \
-  -e SAY_ADDR=0.0.0.0:8100 -e SAY_DATA=/tmp/say -e SAY_INSECURE_COOKIES=1 -e SAY_ADMIN_PASSWORD='sandi-lokal-12345' \
-  golang:latest go run .
-```
-
-Basis data dan data awal (menu, harga, alamat) dibuat otomatis saat pertama kali jalan.
-
-### Konfigurasi (variabel lingkungan)
 
 | Variabel | Bawaan | Keterangan |
-|---|---|---|
+| --- | --- | --- |
 | `SAY_ADDR` | `127.0.0.1:8100` | alamat dengar |
 | `SAY_DATA` | `./data` | folder SQLite, foto, rahasia sesi |
 | `SAY_BASE_URL` | `https://sopayamyes.my.id` | untuk `canonical` dan `hreflang` |
-| `SAY_IMG` | `say-img` | lokasi alat gambar |
-| `SAY_ADMIN_USER` / `SAY_ADMIN_PASSWORD` | `admin` / acak | dipakai hanya saat admin pertama dibuat; bila sandi kosong, dibuat acak dan dicetak sekali di log |
+| `SAY_IMG` | `say-img` | lokasi alat gambar Rust |
+| `SAY_ADMIN_USER` / `SAY_ADMIN_PASSWORD` | `admin` / acak | hanya saat admin pertama dibuat; sandi acak dicetak sekali di log |
 | `SAY_INSECURE_COOKIES` | tidak diatur | `1` mematikan atribut `Secure` (hanya untuk uji lewat HTTP) |
 | `GOMAXPROCS`, `GOMEMLIMIT` | bawaan Go | batas core dan memori |
 
-Ganti sandi admin: `echo 'sandi-baru-123' | say passwd admin` (minimal 10 karakter).
+## Pemakaian
 
-### Pengujian
+| Untuk… | Lakukan ini |
+| --- | --- |
+| **Mengubah harga** | Buka `/admin`, ketik harga baru di baris menu, simpan. Tampil di situs dalam ±1 menit. |
+| **Menandai menu habis** | Matikan sakelar tersedia di baris menu; kartu di situs menampilkan "Habis". |
+| **Mengganti foto** | Buka menu di `/admin`, unggah JPG/PNG/WebP (maks. 8 MB). `say-img` memotong dan mengecilkannya. |
+| **Mengisi tautan GoFood atau promo** | Buka **Pengaturan** di `/admin`. |
+| **Mengganti sandi admin** | Di Pi: `sudo sh /opt/say/set-password.sh`. Sesi lama otomatis batal. |
+| **Merilis versi baru** | Build, salin biner ke `/tmp/say-new` di Pi, lalu `sudo sh /opt/say/update.sh /tmp/say-new`. Bila `/healthz` gagal, versi lama dipasang kembali. |
+| **Melihat status dan log** | `systemctl status say`, `journalctl -u say -f`, `systemctl list-timers 'say-*'`. |
 
-```bash
-go vet ./... && go test ./...
-```
+## Build dari sumber
 
-Tes mencakup format harga dan telepon, kedua bahasa, `ETag` 304, kenaikan versi menu setelah ubah harga, serta penolakan akses admin tanpa sesi atau dengan cookie palsu.
-
-## Build untuk Raspberry Pi
-
-Build dilakukan di PC dengan Docker Desktop (Pi tidak dipakai untuk kompilasi). Dari PowerShell di folder proyek:
-
-```powershell
-.\build.ps1        # hasil: out\say dan out\say-img (ARM 32-bit, EABI5)
-```
-
-Rincian dan catatan di [docs/BUILD.md](docs/BUILD.md).
-
-## Pemasangan di Raspberry Pi
-
-Target: `pi@192.168.1.101`, Raspbian 13, nginx sudah terpasang dan melayani situs lain (SAY hanya menambah satu vhost). Butuh `curl` dan `sqlite3` di Pi.
-
-**1. Salin (dari PC, PowerShell)**
+Butuh [Docker](https://docs.docker.com/get-docker/) di PC. Dari PowerShell di folder proyek:
 
 ```powershell
-ssh pi@192.168.1.101 "rm -rf /tmp/say-deploy"
-scp -r deploy pi@192.168.1.101:/tmp/say-deploy
-scp out/say out/say-img pi@192.168.1.101:/tmp/say-deploy/
+.\build.ps1    # menjalankan tes Go, lalu menghasilkan out\say dan out\say-img (ARM 32-bit, EABI5)
 ```
 
-**2. Pasang dan jalankan (minta password sudo)**
+Isi `build.ps1` pada dasarnya dua perintah Docker:
 
-```powershell
-ssh -t pi@192.168.1.101 "sudo sh /tmp/say-deploy/install.sh"
+```sh
+# Go: kompilasi silang murni, tanpa CGO dan tanpa emulasi
+docker run --rm -v "$PWD:/src" -v "$PWD/out:/out" -w /src \
+  -e CGO_ENABLED=0 -e GOOS=linux -e GOARCH=arm -e GOARM=7 golang:latest \
+  go build -trimpath -ldflags "-s -w" -o /out/say .
+
+# Rust: target armv7 dengan linker silang (libwebp ikut dikompilasi silang lewat CC_...)
+docker run --rm -v "$PWD/tools/say-img:/src" -v "$PWD/out:/out" -w /src \
+  -e CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER=arm-linux-gnueabihf-gcc \
+  -e CC_armv7_unknown_linux_gnueabihf=arm-linux-gnueabihf-gcc rust:latest sh -c \
+  "apt-get update -qq && apt-get install -y -qq gcc-arm-linux-gnueabihf \
+   && rustup target add armv7-unknown-linux-gnueabihf \
+   && cargo build --release --target armv7-unknown-linux-gnueabihf \
+   && cp target/armv7-unknown-linux-gnueabihf/release/say-img /out/"
 ```
 
-Skrip membuat pengguna sistem `say`, memasang biner ke `/opt/say`, data ke `/var/lib/say`, konfigurasi ke `/etc/say/say.env`, mengaktifkan service dan timer, lalu menambah vhost nginx. Jika `nginx -t` gagal, vhost dilepas dan nginx tidak di-reload, sehingga situs lain tidak terganggu. Pengguna admin: `saverosavage`. Segera setelah itu atur sandinya (diketik tersembunyi, tidak masuk riwayat):
+Di Git Bash, jalankan `export MSYS_NO_PATHCONV=1` dulu. Tes saja: `go vet ./... && go test ./...`. Rincian dan catatan ada di [docs/BUILD.md](docs/BUILD.md).
 
-```powershell
-ssh -t pi@192.168.1.101 "sudo sh /opt/say/set-password.sh"
-```
+## Catatan
 
-**3. Arahkan domain.** Di Cloudflare Zero Trust, pada tunnel yang sudah ada, tambahkan public hostname `sopayamyes.my.id` dengan layanan `http://localhost:80`.
-
-**4. Uji**
-
-```bash
-curl -H 'Host: sopayamyes.my.id' http://192.168.1.101/ | head      # dari jaringan lokal
-systemctl status say                                               # di Pi
-```
-
-### Self-healing dan pemeliharaan
-
-| Mekanisme | Cara kerja |
-|---|---|
-| Hidup kembali otomatis | `Restart=always`, jeda 3 detik, tanpa batas percobaan; ikut hidup saat Pi menyala |
-| Pemeriksa kesehatan | `say-health.timer` memanggil `/healthz` tiap menit; gagal 2 kali berturut-turut → `say` di-restart (menangani proses yang menggantung) |
-| Batas sumber daya | `GOMAXPROCS=3` dan `GOMEMLIMIT=150MiB` (batas lunak memori Go), satu konversi gambar sekali jalan. `MemoryMax=220M` baru berlaku bila cgroup memori aktif; di Raspberry Pi OS bawaan ia nonaktif (`cgroup_disable=memory`) |
-| Pengerasan | pengguna terpisah, `ProtectSystem=strict`, hanya `/var/lib/say` yang bisa ditulis |
-| Layanan tetap tampil | Nginx memakai versi cache bila app sedang mati atau restart |
-| Cadangan | `say-backup.timer` tiap hari 03:30: salinan SQLite yang konsisten dan foto ke `/var/backups/say`, disimpan 14 hari |
-| Rilis aman | `update.sh` memasang versi baru, menunggu `/healthz`, dan **kembali ke versi lama otomatis** bila gagal |
-
-Cadangan berada di kartu SD yang sama dengan data; salin ke perangkat lain secara berkala.
-
-**Rilis versi baru**
-
-```powershell
-.\build.ps1
-ssh pi@192.168.1.101 "rm -rf /tmp/say-new && mkdir /tmp/say-new"
-scp out/say out/say-img pi@192.168.1.101:/tmp/say-new/
-ssh -t pi@192.168.1.101 "sudo sh /opt/say/update.sh /tmp/say-new"
-```
-
-**Perintah harian di Pi**
-
-```bash
-systemctl status say                      # status
-journalctl -u say -f                      # log langsung
-systemctl list-timers 'say-*'             # jadwal pemeriksa dan cadangan
-sudo systemctl restart say                # restart manual
-echo 'sandi-baru-123' | sudo -u say env SAY_DATA=/var/lib/say /opt/say/say passwd admin   # ganti sandi admin
-```
-
-## Keamanan
-
-- Sandi admin di-hash dengan bcrypt; sesi berupa cookie `HttpOnly`, `Secure`, `SameSite=Lax`, bertanda tangan HMAC dan batal otomatis bila sandi diganti.
-- Token CSRF pada semua perubahan; batas 5 percobaan login gagal per 10 menit per alamat IP (IP asli dibaca dari `CF-Connecting-IP` hanya bila sambungan datang dari nginx lokal).
-- Validasi input di server; unggahan dibatasi 8 MB, tipe diperiksa oleh decoder gambar, dan nama berkas dibuat server (hash isi).
-- Header `Content-Security-Policy` ketat (tanpa skrip dan gaya inline), `X-Content-Type-Options`, `frame-ancestors 'none'`; `/admin` bertanda `noindex` dan tanpa cache.
-
-## Status
-
-Sudah diverifikasi: tes Go lolos; biner armv7 dibangun dan dijalankan di emulasi, dengan alur halaman publik, login, ubah harga, unggah foto, dan pembatasan login lolos.
-
-Belum dilakukan: pemasangan di Raspberry Pi asli (skrip di `deploy/` baru diperiksa sintaksnya), pemeriksaan tampilan visual di browser dan perangkat nyata, uji beban, serta penggantian placeholder dengan foto dan logo asli. Detail dan hal yang menunggu keputusan pemilik ada di [SOT.md](SOT.md) (harga Nasi Putih, Sop Kepala, diskon 20%).
+- [SOT.md](SOT.md) adalah acuan fakta proyek (menu awal, brand, arsitektur, keputusan). Bila berbeda dengan dokumen lain, SOT yang berlaku. Aturan untuk pengembang dan agent ada di [CLAUDE.md](CLAUDE.md).
+- Harga di situs dibaca dari basis data, bukan dari README ini.
+- Cadangan harian berada di kartu SD yang sama dengan data. Salin ke perangkat lain secara berkala.
+- Batas memori `MemoryMax` di unit systemd baru berlaku bila cgroup memori aktif; di Raspberry Pi OS bawaan ia nonaktif, jadi `GOMEMLIMIT` yang menjaga memori.
+- Logo Halal ditampilkan atas tanggung jawab pemilik usaha; situs tidak mengklaim sertifikasi.
+- Sebagian besar kode ditulis oleh AI coding agent (lihat catatan di atas).
 
 ## Lisensi
 
-Belum ditentukan.
+Belum ditentukan. Repositori ini belum memiliki berkas `LICENSE`.
+
+## Terima kasih
+
+- [modernc.org/sqlite](https://gitlab.com/cznic/sqlite): SQLite dalam Go murni, sehingga biner bisa dibangun tanpa CGO.
+- [golang.org/x/crypto](https://pkg.go.dev/golang.org/x/crypto): bcrypt untuk sandi admin.
+- [image](https://github.com/image-rs/image) dan [webp](https://crates.io/crates/webp) (libwebp) untuk alat gambar Rust.
+- nginx, systemd, dan Cloudflare Tunnel untuk menyajikannya dari sebuah Raspberry Pi.
