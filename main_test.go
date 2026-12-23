@@ -86,6 +86,14 @@ func TestPublicBothLanguagesAndCache(t *testing.T) {
 	}
 }
 
+func TestHealthzNoStore(t *testing.T) {
+	w := httptest.NewRecorder()
+	testApp(t).routes().ServeHTTP(w, httptest.NewRequest("GET", "/healthz", nil))
+	if w.Code != 200 || w.Header().Get("Cache-Control") != "no-store" {
+		t.Errorf("/healthz: %d, Cache-Control=%q", w.Code, w.Header().Get("Cache-Control"))
+	}
+}
+
 func TestAdminAuth(t *testing.T) {
 	a := testApp(t)
 	h := a.routes()

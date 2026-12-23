@@ -142,6 +142,7 @@ func (a *App) routes() http.Handler {
 	m.HandleFunc("GET /en/{$}", a.public("en"))
 	m.HandleFunc("GET /en", func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "/en/", http.StatusMovedPermanently) })
 	m.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store") // monitor harus melihat status nyata, bukan salinan cache Cloudflare/nginx
 		if err := a.st.db.Ping(); err != nil {
 			http.Error(w, "db", http.StatusServiceUnavailable)
 			return
