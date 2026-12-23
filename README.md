@@ -116,6 +116,20 @@ flowchart LR
 
 Many reads, few writes: almost every visit is answered by the Cloudflare or nginx cache. `say` only works when the cache is empty or when the admin saves a change (which raises `menu_version`).
 
+### Why Go for the server
+
+- **One file to copy.** Go builds the whole server, with its pages, CSS and icons embedded, into a single static binary. Cross-compiling it for the Pi's 32-bit ARM takes one Docker command, with no CGO and no runtime to install on the Pi.
+- **Fits a weak Pi.** A Pi 2 has 4 slow cores and about 500 MB of free RAM. One Go process uses all cores through goroutines and stays small in memory, with no extra process manager.
+- **Everything needed is in the standard library:** HTTP server, HTML templates with safe escaping, `embed`, and crypto for sessions. SQLite comes from a pure-Go driver.
+
+### Why Rust only for images
+
+- **It is the one heavy job.** Decoding a phone photo, rotating, cropping and encoding WebP uses far more CPU and memory than serving a page. Everything else is light, and most visits are answered from the cache anyway.
+- **Go's own image libraries only decode WebP.** Good lossy WebP encoding from Go usually means libwebp through cgo, which breaks the "no CGO" rule and makes cross-compiling harder. Rust links libwebp into its own small binary instead.
+- **Uploads are untrusted files.** Rust decodes them memory-safely, with hard limits on image size and memory.
+- **A separate process protects the server.** If a bad photo crashes `say-img` or uses too much memory, only that one call fails. The web server keeps running, and photos are processed one at a time.
+- **Rewriting the rest in Rust would add work with no gain** for a site this small: the HTTP, database and template parts are simpler in Go.
+
 ## Installation
 
 You need a Raspberry Pi with 32-bit Raspberry Pi OS (tested on a Pi 2 Model B with Raspbian 13) that has `nginx`, `curl` and `sqlite3` installed, and a PC with Docker. Replace `PI-ADDRESS` with your Pi's address.
