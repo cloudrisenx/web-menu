@@ -213,7 +213,7 @@ Di Git Bash, jalankan `export MSYS_NO_PATHCONV=1` dulu. Tes saja: `go vet ./... 
 
 ## Lisensi
 
-Belum ditentukan. Repositori ini belum memiliki berkas `LICENSE`.
+Hak cipta © 2026 Steven Savero. Kode boleh dipakai ulang dan diubah untuk proyek sendiri, tetapi **tidak boleh dijual**. Nama, logo, foto, dan teks Sop Ayam Yes! tidak termasuk dalam izin ini. Lengkapnya di [LICENSE](LICENSE).
 
 ## Terima kasih
 
