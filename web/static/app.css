@@ -27,9 +27,6 @@ main:focus-visible { outline: none; }
 .icon-btn { width: var(--tap); height: var(--tap); display: grid; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-1); background: var(--surface); color: var(--text); cursor: pointer; transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
 .icon-btn[hidden] { display: none; }
 .icon-btn:active { transform: scale(0.98); }
-.i-sun { display: none; }
-:root[data-theme="dark"] .i-sun { display: contents; }
-:root[data-theme="dark"] .i-moon { display: none; }
 .nav-d { display: none; }
 
 /* hero: satu kartu foto, teks di bagian bawah di atas scrim hangat; alamat sebagai baris info polos tepat di bawahnya */
@@ -53,14 +50,10 @@ h1 { font: 600 clamp(1.75rem, 7.5vw, 2.5rem)/1.12 var(--font-head); overflow-wra
 .btn { min-height: var(--tap); padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-1); text-decoration: none; font-weight: 600; border: 2px solid transparent; transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 .btn:active { transform: scale(0.98); }
 .btn-solid { background: var(--accent); color: var(--on-accent); }
-.btn-solid:hover { background: var(--price); color: var(--surface); }
 .btn-ghost { border-color: currentColor; background: transparent; }
 .contact .btn-ghost { color: var(--primary); }
 .halal-badge { width: 28px; height: 50px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.ic-dark { display: none; }
-:root[data-theme="dark"] .ic-light { display: none; }
-:root[data-theme="dark"] .ic-dark { display: block; }
 
 .promo { padding-top: 16px; }
 .promo p { background: var(--tint-warn); border-radius: var(--radius-1); padding: 12px 16px; font-weight: 600; }
@@ -73,6 +66,7 @@ h1 { font: 600 clamp(1.75rem, 7.5vw, 2.5rem)/1.12 var(--font-head); overflow-wra
 .chips ul a[aria-current] { color: var(--text); background: var(--surface-2); }
 .chips ul a[aria-current]::before { opacity: 1; transform: none; }
 .chips ul a[aria-current] .ic { color: var(--primary); }
+.chips ul a .ic { width: 40px; height: 24px; }
 .chips .btn { justify-self: start; }
 
 /* menu */
@@ -89,12 +83,10 @@ h2 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-head); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 20px; }
 .card { display: flex; flex-direction: column; }
 .thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--ph-tint); border-radius: var(--radius-2); }
-.card-body { padding: 12px 0 0; display: grid; gap: 4px; align-content: start; flex: 1; }
+.card-body { padding: 12px 0 0; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 /* tanpa foto: kartu ini saja yang berkotak (kotak menggantikan foto); ikon kecil di atas, tinggi mengikuti baris */
-.card.plain { background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-2); box-shadow: var(--card-shadow); padding: 16px; }
-.thumb.ph { display: grid; align-items: center; flex: 1 0 auto; aspect-ratio: auto; width: auto; background: none; border-radius: 0; color: var(--ph-icon); }
-.thumb.ph svg { width: 32px; height: auto; }
-.card.plain .card-body { padding: 12px 0 0; }
+.thumb.ph { flex: none; display: grid; place-items: center; background: var(--ph-warm); color: var(--ph-icon); }
+.thumb.ph svg { width: 48px; height: auto; }
 h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-width: 0; }
 .desc, .opts { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
 .price { margin-top: auto; padding-top: 8px; font: 600 1.1875rem/1.2 var(--font-head); font-variant-numeric: tabular-nums; color: var(--price); }
@@ -107,20 +99,20 @@ h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-wi
 .places { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 16px 0 0; }
 .places figure { margin: 0; display: grid; gap: 8px; }
 .places img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-3); background: var(--ph-tint); }
-.places figcaption { color: var(--muted); font-size: 0.9375rem; }
+.places figcaption { color: var(--muted); font-size: 1rem; }
 @media (min-width: 640px) { .places { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .contact-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-3); padding: clamp(20px, 4vw, 32px); display: grid; gap: 16px; }
 .rows { display: grid; gap: 16px; }
 .rows li { display: flex; gap: 16px; align-items: flex-start; }
 .rows .ic { color: var(--muted); margin-top: 2px; }
-.lbl { color: var(--muted); font-size: 0.9375rem; }
+.lbl { color: var(--muted); font-size: 1rem; }
 .link { color: var(--primary); font-weight: 600; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: var(--tap); }
 /* judul kontak tidak boleh menabrak plat halal di pojok kanan */
 .contact-card > .plate { max-width: calc(100% - 56px); }
 .contact-card > .halal-plate { position: absolute; top: clamp(16px, 4vw, 28px); right: clamp(16px, 4vw, 28px); }
 .sign { margin-top: 24px; display: flex; align-items: center; gap: 8px; font: 600 1rem/1.2 var(--font-head); }
 .sign img { width: 32px; height: auto; }
-.fine { margin-top: 8px; color: var(--muted); font-size: 0.9375rem; }
+.fine { margin-top: 8px; color: var(--muted); font-size: 1rem; }
 
 /* dock bawah (HP) */
 .dock { position: fixed; inset: auto 0 0 0; z-index: 50; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--chrome); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); }
@@ -139,6 +131,7 @@ h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-wi
 .js .card.in { opacity: 1; transform: none; }
 .js .card:nth-child(2n).in { transition-delay: 40ms; }
 @media (hover: hover) {
+  .btn-solid:hover { background: var(--price); color: var(--surface); }
   .btn-ghost:hover { background: var(--surface-2); color: var(--primary); }
   .hero .actions .btn-ghost:hover { background: var(--on-photo); color: var(--on-accent); }
   .chips ul a:hover, .langs a:hover { background: var(--surface-2); color: var(--text); }
@@ -223,19 +216,14 @@ dialog[open]::backdrop { animation: fade 240ms var(--ease-out); }
 .langs a, .langs a:hover { background: none; }
 .langs a { min-height: var(--tap); border-radius: var(--radius-pill); font-size: 1rem; }
 .langs a[aria-current], .langs a[aria-current]:hover { background: none; color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--primary); text-underline-offset: 8px; }
-.bar-end .icon-btn { border: 0; background: none; border-radius: var(--radius-pill); color: var(--text); }
-@media (hover: hover) { .bar-end .icon-btn:hover { background: var(--surface-2); } }
 
-/* gerak v2: penanda dock aktif, ganti ikon tema, hover/tekan kartu (transform + opacity saja) */
+/* gerak v2: penanda dock aktif, hover/tekan kartu (transform + opacity saja) */
 .dock a { position: relative; }
 .dock a::before { content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 3px; border-radius: 0 0 var(--radius-0) var(--radius-0); background: var(--primary); opacity: 0; transform: scaleX(0.4); transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out); }
 .dock a[aria-current]::before { opacity: 1; transform: none; }
-#theme-btn .ic { animation: ic-in 200ms var(--ease-out); }
-@keyframes ic-in { from { opacity: 0; transform: rotate(-40deg) scale(0.7); } to { opacity: 1; transform: none; } }
 .js .card:active { transform: scale(0.98); transition-duration: var(--dur-fast); }
 @media (hover: hover) { .js .card.in:hover { transform: translateY(-3px); transition-delay: 0s; } }
 @media (prefers-reduced-motion: reduce) {
   .dock a::before, .chips ul a::before { transition: none; }
-  #theme-btn .ic { animation: none; }
   .js .card:active, .js .card.in:hover { transform: none; }
 }

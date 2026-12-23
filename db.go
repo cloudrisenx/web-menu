@@ -391,7 +391,7 @@ func (s *Store) seed() error {
 		items                  []seedItem
 	}
 	data := []seedCat{
-		{"Menu Utama", "Main Dishes", "Menu utama belum termasuk nasi putih.", "Main dishes do not include steamed rice.", []seedItem{
+		{"Menu Utama", "Main Dishes", "Menu utama belum termasuk nasi putih, kecuali Sop Campur.", "Main dishes do not include steamed rice, except Sop Campur.", []seedItem{
 			{"Sop Dada", 20000, false, ""}, {"Sop Sayap", 15000, false, ""}, {"Sop Paha", 20000, false, ""},
 			{"Sop Daging", 20000, false, ""}, {"Sop Uritan", 15000, false, ""}, {"Sop Kulit", 15000, false, ""},
 			{"Sop Kepala", 14000, true, ""}, {"Sop Brutu", 18000, false, ""}, {"Sop Campur", 10000, false, ""},
@@ -399,12 +399,13 @@ func (s *Store) seed() error {
 		{"Pelengkap", "Sides", "", "", []seedItem{
 			{"Sate Telur Puyuh", 3000, false, ""}, {"Sate Ati", 3000, false, ""}, {"Sate Usus", 3000, false, ""},
 			{"Perkedel", 3000, false, ""}, {"Tempe / Tahu Bacem", 3000, false, ""},
-			{"Tempe / Tahu Goreng", 2000, false, ""}, {"Kerupuk", 2000, false, ""}, {"Nasi Putih", 4000, false, ""}}},
+			{"Mendoan (seporsi)", 10000, false, ""}, {"Kerupuk", 2000, false, ""}, {"Nasi Putih", 4000, false, ""}}},
 		{"Minuman", "Drinks", "", "", []seedItem{
 			{"Teh Manis", 5000, false, "Es|Iced;Panas|Hot"}, {"Air Mineral", 5000, false, ""},
 			{"Jeruk Peras", 7000, false, "Es|Iced;Panas|Hot"}, {"Kopi Hitam", 5000, false, ""},
 			{"Kopi Susu", 5000, false, "Es|Iced;Panas|Hot"}}},
 	}
+	itemEN := map[string]string{"Mendoan (seporsi)": "Mendoan (one portion)"}
 	return s.Update(func(tx *sql.Tx) error {
 		for ci, c := range data {
 			res, err := tx.Exec(`INSERT INTO category(name,name_en,note,note_en,sort) VALUES(?,?,?,?,?)`, c.name, c.en, c.note, c.noteEN, ci*10)
@@ -413,7 +414,7 @@ func (s *Store) seed() error {
 			}
 			cid, _ := res.LastInsertId()
 			for ii, it := range c.items {
-				r, err := tx.Exec(`INSERT INTO item(category_id,name,price_idr,is_active,sort) VALUES(?,?,?,?,?)`, cid, it.name, it.price, b2i(!it.hidden), ii*10)
+				r, err := tx.Exec(`INSERT INTO item(category_id,name,name_en,price_idr,is_active,sort) VALUES(?,?,?,?,?,?)`, cid, it.name, itemEN[it.name], it.price, b2i(!it.hidden), ii*10)
 				if err != nil {
 					return err
 				}

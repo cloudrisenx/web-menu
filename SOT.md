@@ -326,15 +326,16 @@ Untuk SAY: ambil kategori sticky + kartu foto/nama/harga; tanpa carousel otomati
 ## 11a. Keputusan desain & operasional (2026-12-23)
 
 **Tampilan publik**
-- Tema gelap: abu-abu netral (bukan hijau/cokelat), keputusan pemilik. Tema terang: gading.
-- Header datar: logo 44 px + teks "Sop Ayam Yes!", ID/EN teks bergaris bawah, tombol tema tanpa bingkai.
+- Tema terang saja (gading), keputusan pemilik 2026-12-24: tema gelap dan tombol tema dihapus; halaman tidak mengikuti mode gelap perangkat.
+- Header datar: logo 44 px + teks "Sop Ayam Yes!", ID/EN teks bergaris bawah.
 - Dock bawah di HP = pintasan kategori + Kontak (maks. 4 item).
 - Judul kategori = teks polos besar (tanpa label marun, tanpa pita selang-seling), catatan kategori satu baris redup di bawahnya (pola katalog McD, 2026-12-24). Desktop ≥1024: rel kategori kiri yang menempel (+ tombol GoFood bila ada); 3 kolom di 1024–1279, 4 kolom ≥1280.
-- Kartu foto 4:3 tanpa kotak (foto membulat, nama dan harga di latar halaman). Item tanpa foto: kotak ringkas berikon yang memanjang mengikuti tinggi baris.
+- Kartu foto 4:3 tanpa kotak (foto membulat, nama dan harga di latar halaman). Item tanpa foto: slot 4:3 berwarna hangat dengan ikon kategori di tengah, sejajar dengan kartu berfoto; harga rata bawah dalam satu baris.
 - Ikon Pelengkap: ikon gabungan "nasi / sate" (sketsa pemilik).
 - Logo Halal: logo resmi Halal Indonesia (BPJPH) di pelat putih; teks tidak mengklaim sertifikasi. Pemilik wajib memastikan usaha memang bersertifikat.
 - Foto asli dipakai; Pelengkap dan Kopi Hitam belum berfoto (diunggah lewat /admin).
-- Belum diputuskan: kalimat di bawah judul hero; keterangan foto "Bagian dalam restoran" (fotonya tampak bagian luar).
+- Kalimat hero (2026-12-24): "Menu lengkap dan harga terbaru Sop Ayam Yes! di Jelupang, Serpong Utara." Tombol dialog GoFood: "Buka di browser ini".
+- Belum diputuskan: keterangan foto "Bagian dalam restoran" (fotonya tampak bagian luar).
 
 **SEO**
 - Search Console: properti Domain diverifikasi lewat TXT di DNS Cloudflare (jangan dihapus). Sitemap `/sitemap.xml` dikirim.
@@ -358,3 +359,4 @@ Untuk SAY: ambil kategori sticky + kartu foto/nama/harga; tanpa carousel otomati
 - 2026-12-23: tambah §11a (keputusan desain, SEO, Cloudflare, hasil uji beban).
 - 2026-12-24: Tempe / Tahu Goreng diganti Mendoan (seporsi) Rp10.000; catatan nasi putih: kecuali Sop Campur (keputusan pemilik).
 - 2026-12-24: desain bagian menu dirombak mengikuti pola McD: judul polos, catatan redup, kartu tanpa kotak, rel kategori kiri di desktop (§11a).
+- 2026-12-24: tema terang saja, tema gelap dan tombolnya dihapus; slot foto kosong 4:3; kalimat hero dan tombol dialog GoFood baru (keputusan pemilik, §11a).

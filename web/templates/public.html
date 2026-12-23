@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>{{.T "title"}}</title>
 <meta name="description" content="{{.T "desc"}}">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 {{template "seo" .}}
 <link rel="canonical" href="{{.Canon}}">
 <link rel="alternate" hreflang="id" href="{{.BaseURL}}/">
@@ -20,7 +20,7 @@
 <link rel="preload" as="image" media="(min-width: 768px)" href="{{asset "hero.webp"}}" imagesrcset="{{asset "hero-640.webp"}} 640w, {{asset "hero.webp"}} 1600w" imagesizes="(min-width: 1024px) 1200px, calc(100vw - 32px)" fetchpriority="high">
 <link rel="stylesheet" href="{{asset "tokens.css"}}">
 <link rel="stylesheet" href="{{asset "app.css"}}">
-<script src="{{asset "theme.js"}}"></script>
+<script src="{{asset "head.js"}}"></script>
 <script src="{{asset "app.js"}}" defer></script>
 </head>
 <body>
@@ -36,7 +36,6 @@
         <a href="/" lang="id" hreflang="id" data-lang="id" {{if eq .Lang "id"}}aria-current="true"{{end}}>ID</a>
         <a href="/en/" lang="en" hreflang="en" data-lang="en" {{if eq .Lang "en"}}aria-current="true"{{end}}>EN</a>
       </nav>
-      <button type="button" id="theme-btn" class="icon-btn" aria-label="{{.T "theme"}}" hidden><span class="i-moon">{{icon "moon"}}</span><span class="i-sun">{{icon "sun"}}</span></button>
     </div>
   </div>
 </header>
