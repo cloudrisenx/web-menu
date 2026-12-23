@@ -229,7 +229,7 @@ In Git Bash, run `export MSYS_NO_PATHCONV=1` first. Tests only: `go vet ./... &&
 
 ## License
 
-Code copyright © 2026 cloudrisenx. The code may be reused and modified for your own projects but **may not be sold**. The Sop Ayam Yes! name, logo, photos and menu text belong to the Sop Ayam Yes! business (owner: Steven Savero) and are not covered. See [LICENSE](LICENSE).
+Code: [PolyForm Noncommercial 1.0.0](LICENSE), copyright © 2026 Rifandi Setiawan. You may use, change and share the code for noncommercial purposes; selling it or using it commercially is not allowed without permission. The Sop Ayam Yes! name, logo, photos and menu text are not covered: see [NOTICE.md](NOTICE.md).
 
 ## Acknowledgements
 
