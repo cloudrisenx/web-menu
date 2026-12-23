@@ -83,9 +83,9 @@
       {{range .Items}}
       <li class="card{{if not .Available}} off{{end}}{{if not .Image}} plain{{end}}">
         {{if .Image}}<img class="thumb" src="/img/{{.Image}}-400.webp" srcset="/img/{{.Image}}-400.webp 400w, /img/{{.Image}}-800.webp 800w" sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw" width="400" height="300" loading="lazy" decoding="async" alt="{{$.ItemName .}}">
+        {{else}}<div class="thumb ph" aria-hidden="true">{{$.CatIcon $cat}}</div>
         {{end}}
         <div class="card-body">
-          {{if not .Image}}<span class="mark" aria-hidden="true">{{$.CatIcon $cat}}</span>{{end}}
           <h3>{{$.ItemName .}}</h3>
           {{with $.ItemDesc .}}<p class="desc">{{.}}</p>{{end}}
           {{with $.Opts .}}<p class="opts">{{.}}</p>{{end}}
