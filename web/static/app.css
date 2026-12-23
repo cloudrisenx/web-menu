@@ -45,8 +45,8 @@ h1 { font: 600 clamp(1.75rem, 7.5vw, 2.5rem)/1.12 var(--font-head); overflow-wra
 .lead { font-size: 1rem; max-width: 40ch; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
 .hero .actions .btn-ghost { color: var(--on-photo); border-color: var(--on-photo); }
-.info { display: grid; margin-top: 8px; }
-.info a { display: flex; align-items: center; gap: 12px; min-height: var(--tap); text-decoration: none; min-width: 0; }
+.info { display: grid; gap: 8px; margin-top: 12px; }
+.info a { display: flex; align-items: center; gap: 12px; min-height: var(--tap); padding: 8px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-1); text-decoration: none; min-width: 0; }
 .info .ic { color: var(--primary); }
 .info span { overflow-wrap: anywhere; text-underline-offset: 3px; }
 .info a:hover span { text-decoration: underline; }
@@ -74,17 +74,23 @@ h1 { font: 600 clamp(1.75rem, 7.5vw, 2.5rem)/1.12 var(--font-head); overflow-wra
 .chips a[aria-current] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
 
 /* menu */
-main section { padding-top: 40px; }
+main section { padding-block: 32px; }
 main section:first-child { padding-top: 20px; }
+/* pita selang-seling selebar layar; isi tetap di wadah */
+main section:nth-of-type(even) { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+/* tanda tangan: judul kategori sebagai papan label marun seperti di flyer */
+.plate { display: block; width: fit-content; max-width: 100%; background: var(--plate); color: var(--on-plate); font-size: clamp(1.5rem, 5vw, 2rem); padding: 4px 32px 4px 16px; border-radius: 4px 0 0 4px; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); }
 h2 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-head); }
 .note { margin-top: 12px; color: var(--text); border-left: 4px solid var(--accent); padding: 4px 0 4px 12px; }
-.cover { display: block; width: 100%; max-width: 900px; margin: 16px auto 0; border-radius: var(--radius-2); aspect-ratio: 1200 / 675; object-fit: cover; }
+.cover { display: block; width: 100%; margin-top: 16px; border-radius: var(--radius-2); aspect-ratio: 1200 / 675; object-fit: cover; }
+@media (min-width: 640px) { .cover { aspect-ratio: 21 / 9; border-radius: var(--radius-3); } }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: 16px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2); overflow: hidden; display: flex; flex-direction: column; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--card-shadow); }
 .thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--ph-tint); }
 .card-body { padding: 16px; display: grid; gap: 4px; align-content: start; flex: 1; }
-/* tanpa foto: bidang netral berrasio sama dengan foto, ikon kategori di tengah */
-.thumb.ph { display: grid; place-items: center; color: var(--muted); }
+/* tanpa foto: bidang hangat berrasio sama dengan foto, ikon kategori di tengah */
+.thumb.ph { display: grid; place-items: center; background: var(--ph-warm); color: var(--ph-icon); }
+.thumb.ph svg { opacity: 0.55; }
 .thumb.ph svg { width: clamp(48px, 28%, 72px); height: auto; }
 h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-width: 0; }
 .desc, .opts { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
@@ -100,7 +106,9 @@ h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-wi
 /* kontak */
 .contact { padding-block: 48px 24px; }
 .places { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
-.places img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-3); background: var(--ph-tint); }
+.places figure { margin: 0; display: grid; gap: 8px; }
+.places img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-3); background: var(--ph-tint); }
+.places figcaption { color: var(--muted); font-size: 0.9375rem; }
 @media (min-width: 640px) { .places { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .contact-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-3); padding: clamp(20px, 4vw, 32px); display: grid; gap: 16px; }
 .rows { display: grid; gap: 16px; }
@@ -108,11 +116,15 @@ h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-wi
 .rows .ic { color: var(--muted); margin-top: 2px; }
 .lbl { color: var(--muted); font-size: 0.9375rem; }
 .link { color: var(--primary); font-weight: 600; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: var(--tap); }
+/* judul kontak tidak boleh menabrak plat halal di pojok kanan */
+.contact-card > .plate { max-width: calc(100% - 56px); }
 .contact-card > .halal-plate { position: absolute; top: clamp(16px, 4vw, 28px); right: clamp(16px, 4vw, 28px); }
-.fine { margin-top: 16px; color: var(--muted); font-size: 0.9375rem; }
+.sign { margin-top: 24px; display: flex; align-items: center; gap: 8px; font: 600 1rem/1.2 var(--font-head); }
+.sign img { width: 32px; height: auto; }
+.fine { margin-top: 8px; color: var(--muted); font-size: 0.9375rem; }
 
 /* dock bawah (HP) */
-.dock { position: fixed; inset: auto 0 0 0; z-index: 50; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--chrome); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); }
+.dock { position: fixed; inset: auto 0 0 0; z-index: 50; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: var(--chrome); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); }
 .dock a { min-width: 0; padding-inline: 4px; min-height: var(--dock-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: var(--muted); font-size: 0.8125rem; font-weight: 600; transition: color var(--dur-fast) var(--ease-out); }
 .dock a[aria-current] { color: var(--primary); }
 .dock a[aria-current] .ic { transform: translateY(-2px); }
@@ -162,7 +174,7 @@ h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-wi
   .nav-d a:hover { background: var(--surface-2); color: var(--text); }
   .nav-d a[aria-current] { color: var(--primary); }
   .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  main section { padding-top: 56px; }
+  main section { padding-block: 48px; }
   .hero { height: clamp(420px, 40vw, 520px); align-items: center; }
   .hero::before { background: var(--hero-scrim-d); }
   .hero-img { transform: scaleX(-1); object-position: 50% 60%; }

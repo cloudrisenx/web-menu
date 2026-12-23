@@ -63,14 +63,19 @@
   var chips = Array.from(document.querySelectorAll(".chips a")), dockA = Array.from(document.querySelectorAll(".dock a"));
   var sections = Array.from(document.querySelectorAll("main section[id]"));
   if (!chips.length) return;
-  var lastChip = null;
+  var lastChip, lastDock, foot = document.getElementById("kontak");
   function chipScan() {
     var y = window.scrollY + 160, cur = null;
     sections.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+    // Dock: kontak aktif begitu footer menempati separuh bawah layar atau halaman mentok bawah.
+    var dk = foot && (foot.getBoundingClientRect().top < window.innerHeight * 0.5 || window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) ? "kontak" : cur;
+    if (dk !== lastDock) {
+      lastDock = dk;
+      dockA.forEach(function (a) { if (a.getAttribute("href").slice(1) === dk) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    }
     if (cur === lastChip) return;
     lastChip = cur;
     if (!cur) { var bx = chips[0].closest(".container"); if (bx) bx.scrollLeft = 0; }
-    dockA.forEach(function (a) { if (a.getAttribute("href").slice(1) === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     chips.forEach(function (a) {
       var on = a.getAttribute("href").slice(1) === cur;
       if (on) {

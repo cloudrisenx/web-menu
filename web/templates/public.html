@@ -76,7 +76,7 @@
 <main id="menu" class="container" tabindex="-1">
   {{range .Menu}}{{$cat := .}}
   <section id="{{.Slug}}" aria-labelledby="h-{{.ID}}">
-    <h2 id="h-{{.ID}}">{{$.CatName .}}</h2>
+    <h2 id="h-{{.ID}}" class="plate">{{$.CatName .}}</h2>
     {{with $.CatNote .}}<p class="note">{{.}}</p>{{end}}
     {{if eq .Slug "minuman"}}<img class="cover" src="{{asset "drinks.webp"}}" width="1200" height="675" loading="lazy" decoding="async" alt="{{$.T "drinks_alt"}}">{{end}}
     <ul class="grid">
@@ -104,11 +104,11 @@
 <footer id="kontak" class="contact" aria-labelledby="h-kontak">
   <div class="container">
     <ul class="places">
-      <li><img src="{{asset "restoran.webp"}}" srcset="{{asset "restoran-400.webp"}} 400w, {{asset "restoran.webp"}} 800w" sizes="(min-width: 640px) 560px, calc(100vw - 32px)" width="800" height="600" loading="lazy" decoding="async" alt="{{.T "photo_place"}}"></li>
-      <li><img src="{{asset "lokasi.webp"}}" srcset="{{asset "lokasi-400.webp"}} 400w, {{asset "lokasi.webp"}} 800w" sizes="(min-width: 640px) 560px, calc(100vw - 32px)" width="800" height="600" loading="lazy" decoding="async" alt="{{.T "photo_location"}}"></li>
+      <li><figure><img src="{{asset "restoran.webp"}}" srcset="{{asset "restoran-400.webp"}} 400w, {{asset "restoran.webp"}} 800w" sizes="(min-width: 640px) 560px, calc(100vw - 32px)" width="800" height="600" loading="lazy" decoding="async" alt=""><figcaption>{{.T "photo_place"}}</figcaption></figure></li>
+      <li><figure><img src="{{asset "lokasi.webp"}}" srcset="{{asset "lokasi-400.webp"}} 400w, {{asset "lokasi.webp"}} 800w" sizes="(min-width: 640px) 560px, calc(100vw - 32px)" width="800" height="600" loading="lazy" decoding="async" alt=""><figcaption>{{.T "photo_location"}}</figcaption></figure></li>
     </ul>
     <div class="contact-card">
-      <h2 id="h-kontak">{{.T "contact_title"}}</h2>
+      <h2 id="h-kontak" class="plate">{{.T "contact_title"}}</h2>
       <ul class="rows">
         <li>{{icon "pin"}}<div><span class="lbl">{{.T "address"}}</span><p>{{.Set.address}}</p><a class="link" href="{{.MapsURL}}" rel="noopener">{{.T "open_maps"}}</a></div></li>
         <li>{{icon "phone"}}<div><span class="lbl">{{.T "phone"}}</span><p>{{if .TelHref}}<a class="link" href="{{.TelHref}}" data-contact>{{.Set.phone}}</a>{{else}}{{.Set.phone}}{{end}}</p></div></li>
@@ -119,6 +119,7 @@
       </div>
       <span class="halal-plate"><img class="halal-badge" src="{{asset "halal.svg"}}" width="28" height="50" alt="{{.T "halal"}}" loading="lazy"></span>
     </div>
+    <p class="sign"><img src="{{asset "logo-96.webp"}}" width="32" height="31" loading="lazy" decoding="async" alt=""><span>Sop Ayam Yes!</span></p>
     <p class="fine">{{.T "updated"}}</p>
   </div>
 </footer>
@@ -135,7 +136,7 @@
 </dialog>{{end}}
 {{if .Menu}}<nav class="dock" aria-label="{{.T "categories"}}">
   {{range $i, $c := .Menu}}{{if lt $i 3}}<a href="#{{$c.Slug}}">{{$.CatIcon $c}}<span>{{$.CatName $c}}</span></a>{{end}}
-  {{end}}
+  {{end}}<a href="#kontak">{{icon "pin"}}<span>{{.T "nav_contact"}}</span></a>
 </nav>{{end}}
 </body>
 </html>
