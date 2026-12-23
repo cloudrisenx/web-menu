@@ -20,7 +20,7 @@ var tr = map[string]map[string]string{
 		"skip": "Lewati ke menu", "halal": "Halal", "language": "Bahasa", "categories": "Kategori menu",
 		"hero_sub": "Sop Ayam Yes!: menu lengkap dan harga terbaru.", "gofood_short": "GoFood", "contact_choose": "Hubungi kami", "call_normal": "Telepon", "whatsapp": "WhatsApp", "copy_number": "Salin nomor", "copied": "Nomor disalin", "close": "Tutup", "see_menu": "Lihat menu", "call": "Telepon kami", "nav_bottom": "Navigasi bawah",
 		"sold_out": "Habis", "address": "Alamat", "phone": "Telepon", "price": "Harga", "empty": "Menu belum tersedia.",
-		"gofood": "Pesan lewat GoFood", "updated": "Harga dapat berubah sewaktu-waktu.",
+		"gofood": "Pesan lewat GoFood", "gofood_title": "Buka GoFood di HP", "gofood_hint": "Link GoFood paling lancar dibuka di HP, karena langsung masuk ke aplikasi Gojek.", "gofood_open": "Buka tetap", "copy_link": "Salin link", "link_copied": "Link tersalin", "updated": "Harga dapat berubah sewaktu-waktu.",
 		"tagline": "Sop ayam hangat, dekat rumah", "nav_main": "Navigasi utama", "nav_home": "Beranda", "nav_menu": "Menu", "nav_contact": "Kontak",
 		"contact_title": "Kontak dan lokasi", "open_maps": "Buka di peta", "theme": "Ganti tema", "logo_alt": "Logo Sop Ayam Yes!",
 		"drinks_alt": "Pilihan minuman Sop Ayam Yes!", "no_photo": "Foto belum tersedia", "photo_place": "Bagian dalam restoran Sop Ayam Yes!", "photo_location": "Lokasi Sop Ayam Yes! di Jl. Jelupang Utama",
@@ -30,7 +30,7 @@ var tr = map[string]map[string]string{
 		"skip": "Skip to menu", "halal": "Halal", "language": "Language", "categories": "Menu categories",
 		"hero_sub": "Sop Ayam Yes!: full menu and current prices.", "gofood_short": "GoFood", "contact_choose": "Contact us", "call_normal": "Call", "whatsapp": "WhatsApp", "copy_number": "Copy number", "copied": "Number copied", "close": "Close", "see_menu": "See menu", "call": "Call us", "nav_bottom": "Bottom navigation",
 		"sold_out": "Sold out", "address": "Address", "phone": "Phone", "price": "Price", "empty": "The menu is not available yet.",
-		"gofood": "Order on GoFood", "updated": "Prices may change without notice.",
+		"gofood": "Order on GoFood", "gofood_title": "Open GoFood on your phone", "gofood_hint": "The GoFood link works best on a phone, where it opens the Gojek app directly.", "gofood_open": "Open anyway", "copy_link": "Copy link", "link_copied": "Link copied", "updated": "Prices may change without notice.",
 		"tagline": "Warm chicken soup, close to home", "nav_main": "Main navigation", "nav_home": "Home", "nav_menu": "Menu", "nav_contact": "Contact",
 		"contact_title": "Contact and location", "open_maps": "Open in maps", "theme": "Switch theme", "logo_alt": "Sop Ayam Yes! logo",
 		"drinks_alt": "Sop Ayam Yes! drinks", "no_photo": "Photo not available yet", "photo_place": "Inside the Sop Ayam Yes! restaurant", "photo_location": "Sop Ayam Yes! location on Jl. Jelupang Utama",
@@ -239,6 +239,7 @@ var iconPaths = map[string]string{
 	"cup":   `<path d="M5 6h14l-1.5 15h-11z"/><path d="M6 11h12"/><path d="M14 6l2-4"/>`,
 	"chat":  `<path d="M4 5h16v11H9l-5 4z"/>`,
 	"copy":  `<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>`,
+	"out":   `<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>`,
 }
 
 // iconNasiSate: nasi / sate, dua ikon dipisah garis miring, untuk kategori Pelengkap.

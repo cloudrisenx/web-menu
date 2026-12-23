@@ -51,7 +51,7 @@
         <p class="lead">{{.T "hero_sub"}}</p>
         <div class="actions">
           <a class="btn btn-solid" href="#menu">{{.T "see_menu"}}</a>
-          {{if .Set.gofood_url}}<a class="btn btn-ghost" href="{{.Set.gofood_url}}" rel="noopener">{{.T "gofood_short"}}</a>
+          {{if .Set.gofood_url}}<a class="btn btn-ghost" href="{{.Set.gofood_url}}" rel="noopener" data-gofood>{{.T "gofood_short"}}</a>
           {{else if .TelHref}}<a class="btn btn-ghost" href="{{.TelHref}}" data-contact>{{.T "call"}}</a>{{end}}
         </div>
       </div>
@@ -109,7 +109,7 @@
         <li>{{icon "phone"}}<div><span class="lbl">{{.T "phone"}}</span><p>{{if .TelHref}}<a class="link" href="{{.TelHref}}" data-contact>{{.Set.phone}}</a>{{else}}{{.Set.phone}}{{end}}</p></div></li>
       </ul>
       <div class="actions">
-        {{if .Set.gofood_url}}<a class="btn btn-solid" href="{{.Set.gofood_url}}" rel="noopener">{{.T "gofood"}}</a>{{end}}
+        {{if .Set.gofood_url}}<a class="btn btn-solid" href="{{.Set.gofood_url}}" rel="noopener" data-gofood>{{.T "gofood"}}</a>{{end}}
         {{if .TelHref}}<a class="btn btn-ghost" href="{{.TelHref}}" data-contact>{{.T "call"}}</a>{{end}}
       </div>
       <span class="halal-plate"><img class="halal-badge" src="{{asset "halal.svg"}}" width="28" height="50" alt="{{.T "halal"}}" loading="lazy"></span>
@@ -131,6 +131,15 @@
     <a class="btn cd-opt" href="{{.WaHref}}" target="_blank" rel="noopener">{{icon "chat"}}{{.T "whatsapp"}}</a>
     <button type="button" class="btn cd-opt" data-copy="{{.Set.phone}}" data-done="{{.T "copied"}}">{{icon "copy"}}<span>{{.T "copy_number"}}</span></button>
     <p class="sr" role="status" id="cd-status"></p>
+  </div>
+</dialog>{{end}}
+{{if .Set.gofood_url}}<dialog id="gofood-dlg" aria-labelledby="gd-title" aria-describedby="gd-hint">
+  <div class="cd-box">
+    <div class="cd-head"><h2 id="gd-title">{{.T "gofood_title"}}</h2><button type="button" class="icon-btn" data-close aria-label="{{.T "close"}}"><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p id="gd-hint" class="gd-hint">{{.T "gofood_hint"}}</p>
+    <a class="btn cd-opt" href="{{.Set.gofood_url}}" target="_blank" rel="noopener" data-close autofocus>{{icon "out"}}{{.T "gofood_open"}}</a>
+    <button type="button" class="btn cd-opt" data-copy="{{.Set.gofood_url}}" data-done="{{.T "link_copied"}}">{{icon "copy"}}<span>{{.T "copy_link"}}</span></button>
+    <p class="sr" role="status"></p>
   </div>
 </dialog>{{end}}
 {{if .Menu}}<nav class="dock" aria-label="{{.T "categories"}}">
