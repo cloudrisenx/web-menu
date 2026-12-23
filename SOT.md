@@ -329,8 +329,8 @@ Untuk SAY: ambil kategori sticky + kartu foto/nama/harga; tanpa carousel otomati
 - Tema gelap: abu-abu netral (bukan hijau/cokelat), keputusan pemilik. Tema terang: gading.
 - Header datar: logo 44 px + teks "Sop Ayam Yes!", ID/EN teks bergaris bawah, tombol tema tanpa bingkai.
 - Dock bawah di HP = pintasan kategori + Kontak (maks. 4 item).
-- Judul kategori = label merah marun bertakik (ciri khas dari flyer). Bagian kategori berpita selang-seling.
-- Kartu foto 4:3. Item tanpa foto: pita ikon ringkas (min. 56 px) yang memanjang mengikuti tinggi baris.
+- Judul kategori = teks polos besar (tanpa label marun, tanpa pita selang-seling), catatan kategori satu baris redup di bawahnya (pola katalog McD, 2026-12-24). Desktop ≥1024: rel kategori kiri yang menempel (+ tombol GoFood bila ada); 3 kolom di 1024–1279, 4 kolom ≥1280.
+- Kartu foto 4:3 tanpa kotak (foto membulat, nama dan harga di latar halaman). Item tanpa foto: kotak ringkas berikon yang memanjang mengikuti tinggi baris.
 - Ikon Pelengkap: ikon gabungan "nasi / sate" (sketsa pemilik).
 - Logo Halal: logo resmi Halal Indonesia (BPJPH) di pelat putih; teks tidak mengklaim sertifikasi. Pemilik wajib memastikan usaha memang bersertifikat.
 - Foto asli dipakai; Pelengkap dan Kopi Hitam belum berfoto (diunggah lewat /admin).
@@ -357,3 +357,4 @@ Untuk SAY: ambil kategori sticky + kartu foto/nama/harga; tanpa carousel otomati
 - 2026-12-21: tambah target Raspberry Pi, larangan zoom HP, dukungan desktop, referensi web.
 - 2026-12-23: tambah §11a (keputusan desain, SEO, Cloudflare, hasil uji beban).
 - 2026-12-24: Tempe / Tahu Goreng diganti Mendoan (seporsi) Rp10.000; catatan nasi putih: kecuali Sop Campur (keputusan pemilik).
+- 2026-12-24: desain bagian menu dirombak mengikuti pola McD: judul polos, catatan redup, kartu tanpa kotak, rel kategori kiri di desktop (§11a).

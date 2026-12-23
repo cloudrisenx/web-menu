@@ -65,14 +65,16 @@
 {{with .Banner}}<div class="promo"><div class="container"><p>{{.}}</p></div></div>{{end}}
 
 {{if .Menu}}
+<div class="container menu-wrap">
 <nav class="chips" aria-label="{{.T "categories"}}">
-  <div class="container"><ul>
+  <ul>
     {{range .Menu}}<li><a href="#{{.Slug}}">{{$.CatIcon .}}<span>{{$.CatName .}}</span></a></li>
     {{end}}
-  </ul></div>
+  </ul>
+  {{if .Set.gofood_url}}<a class="btn btn-solid" href="{{.Set.gofood_url}}" rel="noopener" data-gofood>{{.T "gofood_short"}}</a>{{end}}
 </nav>
 
-<main id="menu" class="container" tabindex="-1">
+<main id="menu" tabindex="-1">
   {{range .Menu}}{{$cat := .}}
   <section id="{{.Slug}}" aria-labelledby="h-{{.ID}}">
     <h2 id="h-{{.ID}}" class="plate">{{$.CatName .}}</h2>
@@ -96,6 +98,7 @@
   </section>
   {{end}}
 </main>
+</div>
 {{else}}
 <main id="menu" class="container" tabindex="-1"><p class="empty">{{.T "empty"}}</p></main>
 {{end}}

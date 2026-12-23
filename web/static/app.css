@@ -65,33 +65,36 @@ h1 { font: 600 clamp(1.75rem, 7.5vw, 2.5rem)/1.12 var(--font-head); overflow-wra
 .promo { padding-top: 16px; }
 .promo p { background: var(--tint-warn); border-radius: var(--radius-1); padding: 12px 16px; font-weight: 600; }
 
-/* chips kategori */
-.chips { position: sticky; top: calc(var(--header-h) + env(safe-area-inset-top)); z-index: 30; background: var(--bg); padding-block: 0; margin-top: 12px; border-bottom: 1px solid var(--border); }
-.chips .container { overflow-x: auto; scrollbar-width: none; padding-block: 8px; scroll-padding-inline: var(--gutter); }
-.chips .container::-webkit-scrollbar { display: none; }
-.chips ul { display: flex; gap: 8px; width: max-content; min-width: 100%; }
-.chips a { display: flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 0 16px; border-radius: var(--radius-1); background: var(--surface); border: 1px solid var(--border); text-decoration: none; font-weight: 600; white-space: nowrap; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
-.chips a[aria-current] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+/* kategori: rel kiri yang menempel di desktop (pola katalog seperti McD), di bawah 1024 diganti dock */
+.chips { display: grid; gap: 24px; align-content: start; }
+.chips ul { display: grid; gap: 4px; }
+.chips ul a { position: relative; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; border-radius: var(--radius-1); text-decoration: none; font-weight: 600; color: var(--muted); transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.chips ul a::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: var(--radius-0); background: var(--primary); opacity: 0; transform: scaleY(0.4); transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur) var(--ease-out); }
+.chips ul a[aria-current] { color: var(--text); background: var(--surface-2); }
+.chips ul a[aria-current]::before { opacity: 1; transform: none; }
+.chips ul a[aria-current] .ic { color: var(--primary); }
+.chips .btn { justify-self: start; }
 
 /* menu */
-main section { padding-block: 32px; }
-main section:first-child { padding-top: 20px; }
-/* pita selang-seling selebar layar; isi tetap di wadah */
-main section:nth-of-type(even) { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
-/* tanda tangan: judul kategori sebagai papan label marun seperti di flyer */
-.plate { display: block; width: fit-content; max-width: 100%; background: var(--plate); color: var(--on-plate); font-size: clamp(1.5rem, 5vw, 2rem); padding: 4px 32px 4px 16px; border-radius: var(--radius-0) 0 0 var(--radius-0); clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%); }
+/* satu latar, jarak lega antarbagian; judul polos dan besar, catatan sebagai satu baris redup tepat di bawahnya */
+main section { padding-block: 40px 8px; }
+main section:first-child { padding-top: 24px; }
 h2 { font: 600 clamp(1.75rem, 5vw, 2.25rem)/1.2 var(--font-head); }
-.note { margin-top: 12px; width: fit-content; max-width: 100%; background: var(--tint-warn); color: var(--text); border-radius: var(--radius-1); padding: 8px 12px; font-weight: 600; }
+.plate { font-size: clamp(1.5rem, 5vw, 2.25rem); letter-spacing: -0.01em; text-wrap: balance; }
+.note { margin-top: 4px; max-width: 60ch; color: var(--muted); }
 .cover { display: block; width: 100%; margin-top: 16px; border-radius: var(--radius-2); aspect-ratio: 1200 / 675; object-fit: cover; }
 @media (min-width: 640px) { .cover { aspect-ratio: 21 / 9; border-radius: var(--radius-3); } }
 @media (min-width: 1024px) { .cover { aspect-ratio: 3 / 1; } }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-top: 16px; }
-.card { background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-2); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--card-shadow); }
-.thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--ph-tint); }
-.card-body { padding: 16px; display: grid; gap: 4px; align-content: start; flex: 1; }
-/* tanpa foto: pita ikon pendek, bukan tile seukuran foto; grid tetap menyamakan tinggi kartu per baris */
-.thumb.ph { display: grid; aspect-ratio: auto; flex: 999 0 56px; place-items: center start; padding-inline: 16px; background: var(--surface-2); color: var(--ph-icon); }
-.thumb.ph svg { width: 32px; height: auto; opacity: 0.6; }
+/* kartu tanpa kotak: fotolah bingkainya, nama dan harga duduk di latar halaman; jarak baris lebih lega dari jarak kolom */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 20px; }
+.card { display: flex; flex-direction: column; }
+.thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--ph-tint); border-radius: var(--radius-2); }
+.card-body { padding: 12px 0 0; display: grid; gap: 4px; align-content: start; flex: 1; }
+/* tanpa foto: kartu ini saja yang berkotak (kotak menggantikan foto); ikon kecil di atas, tinggi mengikuti baris */
+.card.plain { background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-2); box-shadow: var(--card-shadow); padding: 16px; }
+.thumb.ph { display: grid; align-items: center; flex: 1 0 auto; aspect-ratio: auto; width: auto; background: none; border-radius: 0; color: var(--ph-icon); }
+.thumb.ph svg { width: 32px; height: auto; }
+.card.plain .card-body { padding: 12px 0 0; }
 h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-width: 0; }
 .desc, .opts { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
 .price { margin-top: auto; padding-top: 8px; font: 600 1.1875rem/1.2 var(--font-head); font-variant-numeric: tabular-nums; color: var(--price); }
@@ -99,10 +102,6 @@ h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-wi
 .card.off .thumb { filter: grayscale(1); opacity: 0.6; }
 .card.off .price { color: var(--muted); }
 .empty { padding: 48px 0; color: var(--muted); }
-/* HP: kartu terakhir yang sendirian melebar; tablet dan desktop biarkan apa adanya */
-@media (max-width: 639px) {
-  .grid > .card:last-child:nth-child(2n+1) { grid-column: 1 / -1; }
-}
 /* kontak */
 .contact { padding-block: 32px 24px; }
 .places { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 16px 0 0; }
@@ -142,8 +141,7 @@ h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-wi
 @media (hover: hover) {
   .btn-ghost:hover { background: var(--surface-2); color: var(--primary); }
   .hero .actions .btn-ghost:hover { background: var(--on-photo); color: var(--on-accent); }
-  .chips a:hover, .langs a:hover { background: var(--surface-2); }
-  .chips a[aria-current]:hover, .langs a[aria-current]:hover { background: var(--primary); }
+  .chips ul a:hover, .langs a:hover { background: var(--surface-2); color: var(--text); }
   .icon-btn:hover { background: var(--surface-2); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -173,8 +171,10 @@ h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-wi
   .nav-d a { min-height: var(--tap); padding: 0 16px; display: inline-flex; align-items: center; border-radius: var(--radius-1); text-decoration: none; font-weight: 600; color: var(--muted); }
   .nav-d a:hover { background: var(--surface-2); color: var(--text); }
   .nav-d a[aria-current] { color: var(--primary); }
-  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  main section { padding-block: 48px; }
+  .menu-wrap { display: grid; grid-template-columns: 208px minmax(0, 1fr); column-gap: 48px; align-items: start; }
+  .chips { position: sticky; top: calc(var(--header-h) + 24px); padding-top: 24px; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; margin-top: 24px; }
+  main section { padding-block: 56px 8px; }
   .hero { height: clamp(420px, 40vw, 520px); align-items: center; }
   .hero::before { background: var(--hero-scrim-d); }
   .hero-img { transform: scaleX(-1); object-position: 50% 60%; }
@@ -193,14 +193,12 @@ h3 { font: 600 1.0625rem/1.3 var(--font-head); overflow-wrap: break-word; min-wi
   h1 { font-size: 1.75rem; max-width: none; }
   .dock a { flex-direction: row; gap: 8px; }
 }
-/* HP: kartu berfoto yang melebar, foto di kiri */
-@media (max-width: 639px) { .grid > .card:last-child:nth-child(2n+1):has(> img.thumb) { flex-direction: row; } .grid > .card:last-child:nth-child(2n+1) > img.thumb { width: min(40%, 280px); } }
 
 .brand span { white-space: nowrap; }
 
 /* di bawah 1024 pintasan kategori ada di dock; chip hanya untuk desktop */
 @media (max-width: 1023px) { .chips { display: none; } }
-@media (min-width: 1024px) { html { scroll-padding-top: calc(var(--header-h) + 88px); } }
+@media (min-width: 1280px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* popup kontak: lembar bawah di HP, dialog di tengah di layar lebar */
 dialog { border: 0; padding: 0; background: var(--surface); color: var(--text); width: 100%; max-width: none; margin: auto 0 0; border-radius: var(--radius-3) var(--radius-3) 0 0; }
@@ -237,7 +235,7 @@ dialog[open]::backdrop { animation: fade 240ms var(--ease-out); }
 .js .card:active { transform: scale(0.98); transition-duration: var(--dur-fast); }
 @media (hover: hover) { .js .card.in:hover { transform: translateY(-3px); transition-delay: 0s; } }
 @media (prefers-reduced-motion: reduce) {
-  .dock a::before { transition: none; }
+  .dock a::before, .chips ul a::before { transition: none; }
   #theme-btn .ic { animation: none; }
   .js .card:active, .js .card.in:hover { transform: none; }
 }
