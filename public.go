@@ -95,7 +95,9 @@ func (d *PageData) JSONLD() template.JS {
 	if len(secs) > 0 {
 		m["hasMenu"] = map[string]any{"@type": "Menu", "name": "Menu Sop Ayam Yes!", "hasMenuSection": secs}
 	}
-	b, _ := json.Marshal(m) // Marshal meloloskan <, >, & sebagai \u003c dst.
+	site := map[string]any{"@context": "https://schema.org", "@type": "WebSite", "name": "Sop Ayam Yes!",
+		"alternateName": []string{"Sop Ayam Yes", "SAY"}, "url": d.BaseURL + "/"}
+	b, _ := json.Marshal([]any{site, m}) // Marshal meloloskan <, >, & sebagai \u003c dst.
 	return template.JS(b)
 }
 func (d *PageData) MapsURL() string {
