@@ -1,9 +1,9 @@
-# Cek /healthz situs tiap 10 menit, tulis lencana SVG beranimasi ke branch "status".
+# Cek /healthz situs tiap jam, tulis lencana SVG beranimasi ke branch "status".
 name: Site status
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,18 +37,24 @@ jobs:
           STATE: ${{ steps.check.outputs.state }}
         run: |
           mkdir out
-          if [ "$STATE" = online ]; then color='#2ea043'; label='online'; else color='#d1242f'; label='offline'; fi
+          # Gaya shields.io flat-square; lebar teks dihitung dari metrik Verdana 11px.
+          if [ "$STATE" = online ]; then color='#2ea043'; label='online'; tw=34; else color='#d1242f'; label='offline'; tw=35; fi
           when=$(TZ=Asia/Jakarta date '+%d %b %H:%M WIB')
+          rw=$((tw + 22)); w=$((30 + rw)); tx=$((30 + 17))
           cat > out/status.svg <<EOF
-          <svg xmlns="http://www.w3.org/2000/svg" width="250" height="28" role="img" aria-label="Site status: $label">
-            <title>Site status: $label (checked $when)</title>
-            <rect width="250" height="28" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
-            <circle cx="16" cy="14" r="5" fill="$color"/>
-            <circle cx="16" cy="14" r="5" fill="none" stroke="$color" stroke-width="2">
-              <animate attributeName="r" values="5;10" dur="1.6s" repeatCount="indefinite"/>
-              <animate attributeName="opacity" values="0.8;0" dur="1.6s" repeatCount="indefinite"/>
+          <svg xmlns="http://www.w3.org/2000/svg" width="$w" height="20" role="img" aria-label="site: $label">
+            <title>Site $label (checked $when)</title>
+            <rect width="30" height="20" fill="#555"/>
+            <rect x="30" width="$rw" height="20" fill="$color"/>
+            <circle cx="39" cy="10" r="3" fill="#fff"/>
+            <circle cx="39" cy="10" r="3" fill="none" stroke="#fff" stroke-width="1.2">
+              <animate attributeName="r" values="3;6" dur="1.6s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.9;0" dur="1.6s" repeatCount="indefinite"/>
             </circle>
-            <text x="30" y="18.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2328"><tspan font-weight="600">$label</tspan>  ·  checked $when</text>
+            <g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11" text-rendering="geometricPrecision">
+              <text x="5" y="14" textLength="20">site</text>
+              <text x="$tx" y="14" textLength="$tw">$label</text>
+            </g>
           </svg>
           EOF
           sed -i 's/^          //' out/status.svg

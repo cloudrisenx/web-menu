@@ -3,16 +3,16 @@
   <h1>Sop Ayam Yes! — Web Menu</h1>
   <p><strong>The menu and prices of Sop Ayam Yes! (SAY), running on a Raspberry Pi 2.</strong></p>
   <p>Customers open the menu at <a href="https://sopayamyes.my.id"><code>sopayamyes.my.id</code></a> on a phone or computer. The owner changes prices, photos and availability at <code>/admin</code>. This is a menu, not an online shop: no cart, checkout or payment.</p>
-  <p><a href="https://sopayamyes.my.id"><img src="https://raw.githubusercontent.com/cloudrisenx/web-menu/status/status.svg" alt="Site status, checked every 10 minutes" height="28"></a> <a href="https://sopayamyes.my.id"><strong>Live: sopayamyes.my.id</strong></a> · <a href="https://sopayamyes.my.id/en/">English version</a></p>
-
   <p>
+    <a href="https://sopayamyes.my.id"><img src="https://raw.githubusercontent.com/cloudrisenx/web-menu/status/status.svg" alt="Site status, checked every hour" height="20"></a>
     <img src="https://img.shields.io/badge/platform-Raspberry%20Pi%20(armv7)-c51a4a?style=flat-square" alt="Platform: Raspberry Pi (armv7)">
     <img src="https://img.shields.io/badge/web-Go-00add8?style=flat-square&logo=go&logoColor=white" alt="web: Go">
     <img src="https://img.shields.io/badge/images-Rust-333?style=flat-square&logo=rust&logoColor=white" alt="images: Rust">
   </p>
 
+  <h3><a href="https://sopayamyes.my.id">Open the live site</a> · <a href="https://sopayamyes.my.id/en/">English version</a></h3>
+
   <p>
-    <a href="https://sopayamyes.my.id">Live site</a> ·
     <a href="#features">Features</a> ·
     <a href="#screenshots">Screenshots</a> ·
     <a href="#go-and-rust-who-does-what">Go and Rust</a> ·
@@ -215,7 +215,7 @@ In Git Bash, run `export MSYS_NO_PATHCONV=1` first. Tests only: `go vet ./... &&
 
 ## License
 
-Copyright © 2026 Steven Savero. The code may be reused and modified for your own projects but **may not be sold**. The Sop Ayam Yes! name, logo, photos and text are not covered. See [LICENSE](LICENSE).
+Code copyright © 2026 cloudrisenx. The code may be reused and modified for your own projects but **may not be sold**. The Sop Ayam Yes! name, logo, photos and menu text belong to the Sop Ayam Yes! business (owner: Steven Savero) and are not covered. See [LICENSE](LICENSE).
 
 ## Acknowledgements
 
