@@ -323,8 +323,36 @@ Hasil baca statis; warna, tipografi, dan jumlah kolom tidak terbaca. Verifikasi 
 
 Untuk SAY: ambil kategori sticky + kartu foto/nama/harga; tanpa carousel otomatis, tanpa keranjang.
 
+## 11a. Keputusan desain & operasional (2026-12-23)
+
+**Tampilan publik**
+- Tema gelap: abu-abu netral (bukan hijau/cokelat), keputusan pemilik. Tema terang: gading.
+- Header datar: logo 44 px + teks "Sop Ayam Yes!", ID/EN teks bergaris bawah, tombol tema tanpa bingkai.
+- Dock bawah di HP = pintasan kategori + Kontak (maks. 4 item).
+- Judul kategori = label merah marun bertakik (ciri khas dari flyer). Bagian kategori berpita selang-seling.
+- Kartu foto 4:3. Item tanpa foto: pita ikon ringkas (min. 56 px) yang memanjang mengikuti tinggi baris.
+- Ikon Pelengkap: ikon gabungan "nasi / sate" (sketsa pemilik).
+- Logo Halal: logo resmi Halal Indonesia (BPJPH) di pelat putih; teks tidak mengklaim sertifikasi. Pemilik wajib memastikan usaha memang bersertifikat.
+- Foto asli dipakai; Pelengkap dan Kopi Hitam belum berfoto (diunggah lewat /admin).
+- Belum diputuskan: kalimat di bawah judul hero; keterangan foto "Bagian dalam restoran" (fotonya tampak bagian luar).
+
+**SEO**
+- Search Console: properti Domain diverifikasi lewat TXT di DNS Cloudflare (jangan dihapus). Sitemap `/sitemap.xml` dikirim.
+- JSON-LD: WebSite (nama "Sop Ayam Yes!") + Restaurant dengan menu dan harga. Favicon PNG/ICO persegi.
+- "Buka di peta" memakai tautan Google Maps berbasis `cid` tempat SAY.
+
+**Cloudflare (paket gratis)**
+- Halaman publik di-cache Cloudflare (kecuali `/admin*` dan `/api*`); TTL mengikuti header origin. Perubahan harga bisa terlambat tampil hingga ±30 dtk (paling lama ±5 mnt).
+- HTTPS dipaksa; perlindungan bot dan pembatasan login aktif di Cloudflare. `/healthz` tidak di-cache (`no-store`).
+- Rincian pengaturan dan cara membatalkan: `catatan-setup-google-cloudflare.md` (lokal, di-gitignore, jangan di-commit).
+
+**Beban (diukur 2026-12-23, LAN, tanpa Cloudflare)**
+- Pi melayani ±580 halaman/dtk (batas CPU); antrean panjang pada 500 koneksi serentak. RAM aman. Dengan cache Cloudflare, sebagian besar lalu lintas tidak sampai ke Pi.
+- Opsi berikutnya (belum): halaman pra-kompres di nginx; Cloudflare Zero Trust Access untuk `/admin` (mengubah cara login, keputusan pemilik).
+
 ## 12. Riwayat perubahan SOT
 
 - 2026-12-21: dibuat dari flyer menu dan referensi gaya.
 - 2026-12-21: tambah bahasa Inggris opsional (§5a).
 - 2026-12-21: tambah target Raspberry Pi, larangan zoom HP, dukungan desktop, referensi web.
+- 2026-12-23: tambah §11a (keputusan desain, SEO, Cloudflare, hasil uji beban).
