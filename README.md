@@ -3,7 +3,7 @@
   <h1>Sop Ayam Yes! — Web Menu</h1>
   <p><strong>The menu and prices of Sop Ayam Yes! (SAY), running on a Raspberry Pi 2.</strong></p>
   <p>Customers open the menu at <a href="https://sopayamyes.my.id"><code>sopayamyes.my.id</code></a> on a phone or computer. The owner changes prices, photos and availability at <code>/admin</code>. This is a menu, not an online shop: no cart, checkout or payment.</p>
-  <p><a href="https://sopayamyes.my.id"><img src="https://img.shields.io/website?url=https%3A%2F%2Fsopayamyes.my.id%2Fhealthz&label=site&up_message=online&up_color=2ea043&down_message=offline&down_color=d1242f&style=flat-square" alt="Site status: online or offline"></a> <a href="https://sopayamyes.my.id"><strong>Live: sopayamyes.my.id</strong></a> · <a href="https://sopayamyes.my.id/en/">English version</a></p>
+  <p><a href="https://sopayamyes.my.id"><img src="https://raw.githubusercontent.com/cloudrisenx/web-menu/status/status.svg" alt="Site status, checked every 10 minutes" height="28"></a> <a href="https://sopayamyes.my.id"><strong>Live: sopayamyes.my.id</strong></a> · <a href="https://sopayamyes.my.id/en/">English version</a></p>
 
   <p>
     <img src="https://img.shields.io/badge/platform-Raspberry%20Pi%20(armv7)-c51a4a?style=flat-square" alt="Platform: Raspberry Pi (armv7)">

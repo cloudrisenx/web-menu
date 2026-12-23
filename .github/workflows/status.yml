@@ -1,0 +1,64 @@
+# Cek /healthz situs tiap 10 menit, tulis lencana SVG beranimasi ke branch "status".
+name: Site status
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-status
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check site
+        id: check
+        run: |
+          state=offline
+          for i in 1 2 3; do
+            code=$(curl -s -o body.txt -D headers.txt -w '%{http_code}' --max-time 20 https://sopayamyes.my.id/healthz || echo 000)
+            if [ "$code" = "200" ] && grep -qx 'ok' body.txt; then state=online; break; fi
+            # Tantangan bot Cloudflare = Cloudflare terjangkau, bukan situs mati.
+            if grep -qi '^cf-mitigated: challenge' headers.txt; then state=online; break; fi
+            sleep 20
+          done
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+          echo "Status: $state (last HTTP $code)"
+
+      - name: Write badge
+        env:
+          STATE: ${{ steps.check.outputs.state }}
+        run: |
+          mkdir out
+          if [ "$STATE" = online ]; then color='#2ea043'; label='online'; else color='#d1242f'; label='offline'; fi
+          when=$(TZ=Asia/Jakarta date '+%d %b %H:%M WIB')
+          cat > out/status.svg <<EOF
+          <svg xmlns="http://www.w3.org/2000/svg" width="250" height="28" role="img" aria-label="Site status: $label">
+            <title>Site status: $label (checked $when)</title>
+            <rect width="250" height="28" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+            <circle cx="16" cy="14" r="5" fill="$color"/>
+            <circle cx="16" cy="14" r="5" fill="none" stroke="$color" stroke-width="2">
+              <animate attributeName="r" values="5;10" dur="1.6s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.8;0" dur="1.6s" repeatCount="indefinite"/>
+            </circle>
+            <text x="30" y="18.5" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#1f2328"><tspan font-weight="600">$label</tspan>  ·  checked $when</text>
+          </svg>
+          EOF
+          sed -i 's/^          //' out/status.svg
+
+      - name: Publish to status branch
+        run: |
+          cd out
+          git init -q -b status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.svg
+          git commit -q -m "Site status"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" status
