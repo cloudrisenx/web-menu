@@ -35,6 +35,7 @@ Web menu makanan: halaman publik `/` untuk pelanggan, `/admin` untuk mengatur me
 
 Arah: **hangat, segar, rapi seperti flyer SAY** (hijau daun, merah marun, kuning-oranye, putih gading) dengan tata letak katalog bersih seperti referensi di [referensi/](referensi/): tab kategori di atas, grid kartu dengan foto, nama, harga.
 
+- **Tema terang saja** (keputusan pemilik 2026-12-24): tidak ada tema gelap, tombol tema, atau aturan `prefers-color-scheme: dark`; `color-scheme: light`.
 - **Token dulu.** Semua warna dan font lewat variabel di `:root` (`tokens.css`). Tidak ada hex atau `font-family` literal di luar blok token. Warna semantik: `--primary` (hijau), `--accent-red` (label/harga), `--accent-yellow` (sorotan), `--bg`, `--surface`, `--text`.
 - **Kontras** teks ≥ 4.5:1 (cek hijau/kuning di atas putih; kuning hanya sebagai latar dengan teks gelap).
 - **Tipografi**: maksimal 2 keluarga font, isi 16 px ke atas, line-height ≥ 1.5. Harga memakai angka tabular (`font-variant-numeric: tabular-nums`) agar sejajar. Label dan tab: huruf biasa (sentence case), tanpa huruf kapital berjarak, tanpa eyebrow.
@@ -75,7 +76,8 @@ Arah: **hangat, segar, rapi seperti flyer SAY** (hijau daun, merah marun, kuning
 |---|---|
 | < 640 | 2 kolom kartu (foto di atas), tab kategori sticky yang bisa digeser, aksi utama di jangkauan jempol |
 | 640–1023 | 3 kolom, tab sticky |
-| ≥ 1024 | 4 kolom, tab kategori tampil penuh (tanpa geser bila muat), navigasi atas lengkap, hover halus pada kartu (tambahan, bukan syarat) |
+| 1024–1279 | 3 kolom di samping rel kategori kiri yang menempel (sticky), navigasi atas lengkap, hover halus pada kartu (tambahan, bukan syarat) |
+| ≥ 1280 | 4 kolom di samping rel kategori kiri |
 | ≥ 1440 | wadah dibatasi (±1200 px) dan di tengah; yang melebar hanya margin |
 
 - Gunakan `minmax(0, 1fr)`, `clamp()` untuk ukuran font/spasi, dan breakpoint yang sama di seluruh proyek (satu set token). Jangan lebar piksel tetap pada wadah.
