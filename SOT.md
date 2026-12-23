@@ -114,7 +114,7 @@ Pelanggan → Nginx (microcache + gzip/brotli + file statis)
 ```
 
 - **Multi-core**: satu proses Go memakai semua core lewat goroutine (dibatasi `GOMAXPROCS=3` di Pi, lihat §6b); tidak perlu pm2. Bila kelak dipecah ke beberapa instance di belakang Nginx `upstream`, proses harus stateless.
-- **Cache**: `GET /` dan `GET /api/menu` mengirim `ETag` = `menu_version`, `Cache-Control: public, max-age=30, stale-while-revalidate=300`. Nginx `proxy_cache` menahan hampir semua trafik; app hanya dipanggil saat cache kosong.
+- **Cache**: `GET /` dan `GET /api/menu` mengirim `ETag` = `menu_version`, `Cache-Control: public, max-age=30` (tanpa `stale-while-revalidate`, agar perubahan admin tampil ≤ ±1 menit lewat nginx + Cloudflare). Nginx `proxy_cache` menahan hampir semua trafik; app hanya dipanggil saat cache kosong.
 - **Tulis**: hanya lewat `/admin`; setelah commit naikkan `menu_version` dan purge cache Nginx (atau tunggu TTL 30 dtk).
 - **Gambar**: diproses sekali saat unggah (WebP/AVIF, beberapa ukuran, maks ±100 KB tampil), disajikan Nginx sebagai statis dengan `Cache-Control: immutable` dan nama file ber-hash.
 - **DB**: SQLite mode WAL cukup untuk skala ini (banyak pembaca lintas-proses, satu penulis). Naik ke PostgreSQL bila data/penulis bertambah. *Keputusan terbuka, lihat §8.*
@@ -360,3 +360,4 @@ Untuk SAY: ambil kategori sticky + kartu foto/nama/harga; tanpa carousel otomati
 - 2026-12-24: Tempe / Tahu Goreng diganti Mendoan (seporsi) Rp10.000; catatan nasi putih: kecuali Sop Campur (keputusan pemilik).
 - 2026-12-24: desain bagian menu dirombak mengikuti pola McD: judul polos, catatan redup, kartu tanpa kotak, rel kategori kiri di desktop (§11a).
 - 2026-12-24: tema terang saja, tema gelap dan tombolnya dihapus; slot foto kosong 4:3; kalimat hero dan tombol dialog GoFood baru (keputusan pemilik, §11a).
+- 2026-12-24: HTML publik tanpa `stale-while-revalidate` (perubahan admin tampil ≤ ±1 menit); CSP mengizinkan Cloudflare Web Analytics.

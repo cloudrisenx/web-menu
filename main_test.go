@@ -65,6 +65,19 @@ func TestPublicBothLanguagesAndCache(t *testing.T) {
 	if strings.Contains(id.Body.String(), "Sop Kepala") {
 		t.Error("Sop Kepala seharusnya tersembunyi sampai dikonfirmasi")
 	}
+	// Tanpa stale-while-revalidate: nginx/Cloudflare tidak boleh menyajikan harga lama > ±1 menit
+	if cc := id.Header().Get("Cache-Control"); cc != "public, max-age=30" {
+		t.Errorf("Cache-Control = %q", cc)
+	}
+	csp := id.Header().Get("Content-Security-Policy")
+	for _, want := range []string{"script-src 'self' https://static.cloudflareinsights.com;", "connect-src 'self' https://cloudflareinsights.com;"} {
+		if !strings.Contains(csp, want) {
+			t.Errorf("CSP tanpa %q: %s", want, csp)
+		}
+	}
+	if strings.Contains(csp, "unsafe-inline") || strings.Contains(csp, "challenges.cloudflare.com") {
+		t.Errorf("CSP terlalu longgar: %s", csp)
+	}
 	// ETag: permintaan kedua dengan If-None-Match -> 304
 	w := httptest.NewRecorder()
 	r := httptest.NewRequest("GET", "/", nil)

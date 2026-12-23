@@ -218,7 +218,7 @@ func (a *App) public(lang string) http.HandlerFunc {
 		}
 		h := w.Header()
 		h.Set("ETag", p.etag)
-		h.Set("Cache-Control", "public, max-age=30, stale-while-revalidate=300")
+		h.Set("Cache-Control", "public, max-age=30") // tanpa stale-while-revalidate: nginx dan Cloudflare menghormatinya, harga baru bisa telat ~5 menit
 		h.Set("Content-Type", "text/html; charset=utf-8")
 		if r.Header.Get("If-None-Match") == p.etag {
 			w.WriteHeader(http.StatusNotModified)
