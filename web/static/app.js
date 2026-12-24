@@ -39,9 +39,18 @@
 
   // Kartu muncul saat masuk layar; tanpa IntersectionObserver semuanya langsung tampil.
   var cards = document.querySelectorAll(".card");
+  function clearDelay(e) { if (e.target === this) { this.style.transitionDelay = ""; this.removeEventListener("transitionend", clearDelay); } }
   if ("IntersectionObserver" in window) {
     var ci = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); ci.unobserve(e.target); } });
+      // Kartu yang masuk bersamaan muncul bergantian 40 ms (maks 120 ms); jeda dihapus setelahnya agar hover/tekan tidak tertunda.
+      var n = 0;
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var c = e.target;
+        c.style.transitionDelay = Math.min(n++, 3) * 40 + "ms";
+        c.addEventListener("transitionend", clearDelay);
+        c.classList.add("in"); ci.unobserve(c);
+      });
     }, { rootMargin: "0px 0px -8% 0px" });
     cards.forEach(function (c) { ci.observe(c); });
   } else cards.forEach(function (c) { c.classList.add("in"); });
@@ -68,6 +77,26 @@
   var sections = Array.from(document.querySelectorAll("main section[id]"));
   if (!chips.length) return;
   var lastChip, lastDock, foot = document.getElementById("kontak");
+
+  // Satu penanda yang bergeser ke item aktif (transform saja); tanpa JS, ::before per item yang tampil.
+  function slider(box, items) {
+    if (!box) return function () {};
+    var ind = document.createElement("i"), shown = false;
+    ind.className = "ind jump"; ind.setAttribute("aria-hidden", "true");
+    box.appendChild(ind); box.classList.add("has-ind");
+    return function () {
+      var a = items.filter(function (x) { return x.hasAttribute("aria-current"); })[0];
+      if (!a || !box.offsetWidth) { ind.style.opacity = "0"; shown = false; return; }
+      var b = box.getBoundingClientRect(), r = a.getBoundingClientRect();
+      if (!shown) ind.classList.add("jump"); // dari tersembunyi: langsung di tempat, hanya memudar masuk
+      ind.style.width = r.width + "px"; ind.style.height = r.height + "px";
+      ind.style.transform = "translate(" + (r.left - b.left + box.scrollLeft) + "px," + (r.top - b.top + box.scrollTop) + "px)";
+      ind.style.opacity = "1";
+      if (!shown) { ind.offsetWidth; ind.classList.remove("jump"); shown = true; }
+    };
+  }
+  var chipInd = slider(document.querySelector(".chips"), chips), dockInd = slider(document.querySelector(".dock"), dockA);
+  addEventListener("resize", function () { chipInd(); dockInd(); });
   function chipScan() {
     var y = window.scrollY + 160, cur = null;
     sections.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
@@ -76,6 +105,7 @@
     if (dk !== lastDock) {
       lastDock = dk;
       dockA.forEach(function (a) { if (a.getAttribute("href").slice(1) === dk) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      dockInd();
     }
     if (cur === lastChip) return;
     lastChip = cur;
@@ -88,6 +118,7 @@
         if (box && box.scrollWidth > box.clientWidth) box.scrollLeft = a.offsetLeft - (box.clientWidth - a.offsetWidth) / 2;
       } else a.removeAttribute("aria-current");
     });
+    chipInd();
   }
   addEventListener("scroll", chipScan, { passive: true });
   chipScan();
